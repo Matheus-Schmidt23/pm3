@@ -105,7 +105,7 @@
         <div><h4>Pós Tech</h4><ul><li><a href="pos-tech.html">Conhecer a Pós Tech</a></li><li><a href="pos-digital-product-management.html">Digital Product Management</a></li><li><a href="pos-tech-management.html">Tech Management</a></li><li><a href="pos-ia-para-negocios.html">IA para Negócios</a></li><li><a href="https://alun.com.br/" target="_blank" rel="noopener">Grupo Alun</a></li></ul></div>
       </div>
     </div>
-    <div class="wrap"><div class="foot-bottom"><span>© 2027 PM3. Todos os direitos reservados.</span><nav><a href="https://materias.pm3.com.br/hubfs/politica%20privacidade%20-%20Alun.pdf" target="_blank" rel="noopener">Política de privacidade</a><a href="https://pm3.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de uso</a><a href="https://www.contatoseguro.com.br/grupoalun" target="_blank" rel="noopener">Canal de ética</a><a href="#" data-consent-open>Preferências de cookies</a></nav></div></div>
+    <div class="wrap"><div class="foot-bottom"><span>© 2027 PM3. Todos os direitos reservados.</span><nav><a href="https://materias.pm3.com.br/hubfs/politica%20privacidade%20-%20Alun.pdf" target="_blank" rel="noopener">Política de privacidade</a><a href="https://pm3.com.br/termos-de-uso/" target="_blank" rel="noopener">Termos de uso</a><a href="https://www.contatoseguro.com.br/grupoalun" target="_blank" rel="noopener">Canal de ética</a><a href="#" data-consent-open>Preferências de cookies</a></nav><p class="foot-legal" data-nota="Dados da empresa responsável (Grupo Alura), conforme orientação recebida em 30/11/2026.">AOVS Sistemas de Informática S.A. (Grupo Alura) · CNPJ 05.555.382/0001-33 · Rua Vergueiro, nº 3185, cj. 133, Vila Mariana, São Paulo/SP · CEP 04101-300</p></div></div>
   </footer>`;
 
   const consent = `

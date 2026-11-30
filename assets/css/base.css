@@ -314,3 +314,5 @@ html{overflow-x:clip}
   .nav li.nav-mobile-cta > a.btn::after{display:none}
   .nav .nav-mobile-cta + .nav-mobile-cta{padding-top:10px}
 }
+/* rodapé: linha com os dados legais da empresa (Grupo Alura) */
+.foot-bottom .foot-legal{flex-basis:100%;margin:0;font-size:12px;line-height:1.5;color:rgba(255,255,255,.45)}
