@@ -1,7 +1,7 @@
-﻿$sp = 'C:\Users\ADMINI~1\AppData\Local\Temp\claude\537083a79595ee2b\dc23fbbe-39a6-4933-85a1-cd64ab98780a\scratchpad'
+﻿$sp = $PSScriptRoot
 $proto = Split-Path $PSScriptRoot -Parent
 $utf8 = New-Object Text.UTF8Encoding $false
-$lines = [IO.File]::ReadAllLines("$sp\termos.txt", $utf8) | % { ($_ -replace '^`n', '').Trim() } | ? { $_ -ne '' -and $_ -notmatch '^<div' }
+$lines = [IO.File]::ReadAllLines("$sp\termos-de-uso-original.txt", $utf8) | % { ($_ -replace '^`n', '').Trim() } | ? { $_ -ne '' -and $_ -notmatch '^<div' }
 function Esc([string]$s) { $s.Replace([string][char]160,' ').Replace('&','&amp;').Replace('<','&lt;').Replace('>','&gt;') }
 function Inline([string]$s) {
   $s = Esc $s
@@ -111,7 +111,7 @@ $($out.ToString().TrimEnd())
 </main>
 
 <script src="assets/js/institucional.js?v=4"></script>
-<script src="assets/js/layout.js?v=69"></script>
+<script src="assets/js/layout.js?v=70"></script>
 </body>
 </html>
 "@
