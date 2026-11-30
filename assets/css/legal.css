@@ -29,3 +29,9 @@
   .lg-empresa{grid-template-columns:1fr}
 }
 @media (max-width:560px){ .lg-toc ol{grid-template-columns:1fr} }
+/* página sem sumário (política de privacidade): texto centralizado na grade */
+.lg-grid.lg-solo{grid-template-columns:minmax(0,760px);justify-content:center}
+.lg-doc ol.lg-num{padding-left:26px}
+.lg-doc ol.lg-num li{margin:0 0 14px;padding-left:4px}
+.lg-doc ol.lg-num li::marker{color:var(--yellow);font-family:var(--display);font-weight:700}
+.lg-doc h2{text-wrap:balance}

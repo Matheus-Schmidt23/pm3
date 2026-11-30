@@ -7,6 +7,7 @@ function Inline([string]$s) {
   $s = Esc $s
   $s = $s.Replace('[email protected]', '<a href="mailto:contato@pm3.com.br">contato@pm3.com.br</a>')
   $s = [regex]::Replace($s, '(https?://[^\s<]+?)(\.?)(\s|$)', { param($m) $u = $m.Groups[1].Value.TrimEnd('/') + '/'; '<a href="' + $u + '" target="_blank" rel="noopener">' + $m.Groups[1].Value + '</a>' + $m.Groups[2].Value + $m.Groups[3].Value })
+  $s = $s.Replace('href="https://pm3.com.br/politica-de-privacidade/" target="_blank" rel="noopener"', 'href="politica-de-privacidade.html"')
   return $s
 }
 $out = New-Object Text.StringBuilder
@@ -67,7 +68,7 @@ $html = @"
 <link rel="stylesheet" href="assets/css/base.css?v=35">
 <link rel="stylesheet" href="assets/css/components.css?v=9">
 <link rel="stylesheet" href="assets/css/institucional.css?v=7">
-<link rel="stylesheet" href="assets/css/legal.css?v=2">
+<link rel="stylesheet" href="assets/css/legal.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebPage","name":"Termos e Condições de Uso","url":"https://pm3.com.br/termos-de-uso/","about":{"@id":"https://pm3.com.br/#organization"}},
@@ -111,7 +112,7 @@ $($out.ToString().TrimEnd())
 </main>
 
 <script src="assets/js/institucional.js?v=4"></script>
-<script src="assets/js/layout.js?v=70"></script>
+<script src="assets/js/layout.js?v=71"></script>
 </body>
 </html>
 "@
