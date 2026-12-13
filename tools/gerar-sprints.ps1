@@ -169,7 +169,6 @@ foreach ($sp in $SP) {
       <h2 class="h2" id="em-t">O que<br>você vai<br><span class="c2">aprender</span></h2>
       <p class="lead" style="margin-top:20px">Confira tudo que você vai dominar neste curso.</p>
       <div class="ementa-tot"><div><b>$nm</b><span>módulo$(if ($nm -ne 1) { 's' })</span></div><div><b>100%</b><span>online</span></div><div><b>1</b><span>certificado</span></div></div>
-      <div class="em-dl"><div class="row"><span class="pdf" aria-hidden="true">PDF</span><div><b>Quer ver mais?</b><div class="meta">Baixe a ementa completa. Preencha o formulário e faça o download da ementa do curso rápido.</div></div></div><a class="btn btn-light btn-em" href="#baixar-ementa" data-ementa="lateral-ementa"><svg class="ic-doc" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4M10.5 9v5M8.2 12l2.3 2.3 2.3-2.3"/></svg> Baixar ementa</a></div>
     </div>
     <div class="mods" id="mods" data-nota="$(Esc $notaMods)">
 $($cards -join "`n")
@@ -260,8 +259,12 @@ $((($faq | ForEach-Object { '  {"@type":"Question","name":"' + (JsEsc $_[0]) + '
 "@
   $t = [regex]::Replace($t, '<script type="application/ld\+json">.*?</script>', { $ld }, 'Singleline')
 
-  # e-book da ementa
-  $t = [regex]::Replace($t, '<script>window\.EMENTA=.*?</script>', { '<script>window.EMENTA={curso:"' + (JsEsc $nome) + '",tracking:"ementa sprint ' + $sp.capa + '",stats:"' + $nm + ' módulo' + $(if ($nm -ne 1) { 's' }) + '.",capa:"assets/capas/sprints/' + $sp.capa + '.jpg"};</script>' })
+  # sem download de ementa nos cursos rápidos (pedido de 13/12/2026, até segundo aviso):
+  # o site atual não tem formulário de ementa no HubSpot para eles
+  $t = [regex]::Replace($t, '\s*<div class="hero-ctas"><a [^>]*data-ementa="hero".*?</div>', '')
+  $t = [regex]::Replace($t, '<a [^>]*data-ementa="subnav".*?</a>', '')
+  $t = [regex]::Replace($t, '\s*<script>window\.EMENTA=.*?</script>', '')
+  $t = [regex]::Replace($t, '\s*<script src="assets/js/ementa\.js[^"]*"></script>', '')
 
   if ($t -match 'Fundamentos de Gestão de Produtos' -and $t -notmatch 'PROVISÓRIO') { Write-Warning "$arqHtml cita Fundamentos" }
   $t = Add-ProvaSocial $t
