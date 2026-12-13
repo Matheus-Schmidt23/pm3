@@ -6,7 +6,9 @@
      'simulado' : padrão do protótipo. Nada sai do navegador; o pacote que iria para o HubSpot aparece no console.
      'teste'    : tudo vai para o formulário de teste (formTeste), criado pelo time no HubSpot com os mesmos campos.
      'producao' : cada formulário vai para o seu GUID. Formulário sem GUID não envia (aviso no console).
-   Para testar sem mudar o arquivo: ?forms=teste na URL (só vale com formTeste preenchido).
+   Cada formulário pode ter o próprio modo (campo envio), que vale mais que o geral.
+   Para testar sem mudar o arquivo: ?forms=teste na URL (só vale com formTeste preenchido)
+   ou ?forms=simulado (nada sai do navegador, nem dos formulários em produção).
 
    O código de rastreamento do HubSpot (cookie hubspotutk, que liga o lead à visita) só carrega fora do modo simulado
    e depois do "Aceitar" no aviso de cookies. */
@@ -15,8 +17,10 @@ window.PM3_FORMS = window.PM3_FORMS || {
   envio: 'simulado',
   formTeste: '',  /* GUID do formulário de teste (pedir ao time de marketing) */
   forms: {
-    /* ementa das formações: formulário único do site atual, com o curso no campo oculto pm3_b2c_form_name_tracking */
-    'ementa':        { guid: '0b7f669e-9985-4903-88d4-94d83ab4457d', segmento: 'B2C' },
+    /* ementa das formações: EM PRODUÇÃO, como no site atual. Cada formação tem o seu formulário no HubSpot
+       (GUID, form_name_tracking e PDF em assets/js/ementa.js); o HubSpot devolve o link do PDF depois do envio.
+       O GUID abaixo (Product Management) só vale se a página não informar o seu. */
+    'ementa':        { guid: '0b7f669e-9985-4903-88d4-94d83ab4457d', segmento: 'B2C', envio: 'producao' },
     /* ementa das sprints: hoje é RD Station (um formulário por sprint). Definir o GUID se migrar para o HubSpot */
     'ementa-sprint': { guid: '', segmento: 'B2C' },
     /* e-book das pós (Digital Product Management, Tech Management, IA para Negócios) */
@@ -32,13 +36,19 @@ window.PM3_FORMS = window.PM3_FORMS || {
 
 window.PM3Forms = (function(){
   const C = window.PM3_FORMS;
-  const modo = () => { const q = new URLSearchParams(location.search).get('forms'); return q === 'teste' && C.formTeste ? 'teste' : C.envio; };
+  const modo = chave => {
+    const q = new URLSearchParams(location.search).get('forms');
+    if (q === 'simulado') return 'simulado';
+    if (q === 'teste' && C.formTeste) return 'teste';
+    return (chave && (C.forms[chave] || {}).envio) || C.envio;
+  };
+  const algumReal = () => modo() !== 'simulado' || Object.keys(C.forms).some(k => modo(k) !== 'simulado');
   const cookie = n => (document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1] || '';
   const consentiu = () => { try { return localStorage.getItem('pm3_consent') === 'aceitar'; } catch(e){ return false; } };
 
   /* rastreamento do HubSpot: só com envio real e consentimento */
   const rastreio = () => {
-    if (modo() === 'simulado' || !consentiu() || document.getElementById('hs-script-loader')) return;
+    if (!algumReal() || !consentiu() || document.getElementById('hs-script-loader')) return;
     const s = document.createElement('script'); s.id = 'hs-script-loader'; s.async = true; s.defer = true;
     s.src = 'https://js.hs-scripts.com/' + C.portal + '.js'; document.head.appendChild(s);
   };
@@ -70,8 +80,8 @@ window.PM3Forms = (function(){
   /* envia; devolve uma promessa que resolve com { simulado | enviado } e rejeita se o HubSpot recusar */
   const enviar = (chave, campos, opt = {}) => {
     if (opt.form && opt.form.querySelector('input[name="_site"]')?.value) return Promise.resolve({ ignorado: 'armadilha' });
-    const p = pacote(chave, campos, opt), m = modo();
-    const guid = m === 'teste' ? C.formTeste : (C.forms[chave] || {}).guid;
+    const p = pacote(chave, campos, opt), m = modo(chave);
+    const guid = m === 'teste' ? C.formTeste : (opt.guid || (C.forms[chave] || {}).guid);
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'generate_lead', form_key: chave, form_mode: m });
     if (m === 'simulado' || !guid){

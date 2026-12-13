@@ -5,7 +5,7 @@
   if (!base) return;
   /* carrega o forms.js (envio ao HubSpot) só quando alguém envia */
   const comForms = fn => window.PM3Forms ? Promise.resolve().then(fn)
-    : new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=1'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); }).then(fn);
+    : new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=2'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); }).then(fn);
   base.insertAdjacentHTML('beforeend', '<input type="text" name="_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">');
 
   const erro = (el, msg) => {

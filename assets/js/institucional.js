@@ -147,7 +147,7 @@
       const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
       const consentimento = form.querySelector('input[name=lgpd]')?.closest('label')?.textContent.replace(/\s+/g, ' ').trim();
       const comForms = fn => window.PM3Forms ? Promise.resolve().then(fn)
-        : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }).then(fn);
+        : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=2'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }).then(fn);
       comForms(() => window.PM3Forms.enviar('instrutor', window.PM3Forms.ler(form), { form, consentimento }))
         .then(() => { form.hidden = true; const fim = $('#f-ok'); fim.classList.add('show'); fim.querySelector('h2').focus(); })
         .catch(() => { window.pm3Aviso && window.pm3Aviso('Não foi possível enviar agora. Tente de novo em instantes.'); })

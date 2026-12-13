@@ -254,7 +254,7 @@ $faqLd]}
         <p class="kicker">Formação avulsa</p>
         <div class="val"><span class="x">12x</span><b><sup>R$</sup>274,92</b></div>
         <p class="sub">ou R$ 3.299 à vista · acesso por 12 meses</p>
-        <a class="btn btn-primary" href="#">Fazer inscrição $ARROW</a>
+        <a class="btn btn-primary" href="https://checkout.pm3.com.br/client_payments/new?product_id=f21651bf-7870-4cba-9174-5bc2dc02c52f" data-checkout="formacao">Fazer inscrição $ARROW</a>
         <ul>
           <li>$CHECK Certificado de $nomeH</li>
           <li>$CHECK Estude no seu ritmo, 100% online</li>
@@ -328,7 +328,7 @@ $iaHtml    </div>
         <h3>$nomeH<small>1 formação · 12 meses de acesso</small></h3>
         <div class="pl3-v"><span class="x">12x</span><b><sup>R$</sup>274,92</b><small>ou R$ 3.299 à vista</small></div>
         <ul><li>$CHECK$itemF</li><li>$CHECK Certificado de $nomeH</li><li>$CHECK 7 dias de garantia</li></ul>
-        <a class="btn btn-line" href="#">Comprar a formação</a>
+        <a class="btn btn-line" href="https://checkout.pm3.com.br/client_payments/new?product_id=f21651bf-7870-4cba-9174-5bc2dc02c52f" data-checkout="formacao">Comprar a formação</a>
       </article>
       <article class="pl3-card pl3-m on-dark reveal" data-d="1">
         <span class="pl3-best">Melhor escolha</span>
@@ -336,7 +336,7 @@ $iaHtml    </div>
         <h3>Todas as formações<small>10 formações e +50 cursos rápidos · 12 meses</small></h3>
         <div class="pl3-v"><span class="x">12x</span><b><sup>R$</sup>299,92</b><small>ou R$ 3.599 à vista</small></div>
         <ul><li>$CHECK Esta formação e mais 9</li><li>$CHECK +50 cursos rápidos, mentorias e workshops ao vivo</li><li>$CHECK Comunidade PM3 e Certificado de Product Master</li></ul>
-        <a class="btn btn-light" href="membership.html">Assinar o Membership $ARROW</a>
+        <a class="btn btn-light" href="https://checkout.cursospm3.com.br/client_payments/new?product_id=47f67790-b169-4da2-8e98-cacc888e95d8" data-checkout="membership">Assinar o Membership $ARROW</a>
       </article>
       <article class="pl3-card pl3-p on-dark reveal" data-d="2">
         <span class="pl3-k">Pós Tech · FIAP + PM3</span>
@@ -412,7 +412,7 @@ $faqHtml    </div>
 <script src="assets/js/course.js?v=5"></script>
 <script src="assets/js/instrutores.js?v=6"></script>
 <script>window.EMENTA={curso:"$(JsEsc $nome)",tracking:"ementa $codigo",stats:"$(JsEsc $statsTxt).",capa:"assets/capas/$($cf.capa)-800.jpg"};</script>
-<script src="assets/js/ementa.js?v=6"></script>
+<script src="assets/js/ementa.js?v=7"></script>
 </body>
 </html>
 "@
