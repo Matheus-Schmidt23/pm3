@@ -63,8 +63,8 @@ foreach ($l in [IO.File]::ReadAllLines((Join-Path $proto 'assets\js\instrutores-
 
 foreach ($cf in $cfgs) {
   # mockup do certificado: grade em perspectiva com os certificados, o desta formação no centro (AI Product Specialist e AI Product Builder têm o seu; as demais seguem com o de Product Management)
-  $certImg = switch -Wildcard ($cf.arquivo) { '*ai-product-specialist*' { 'certificados-grade-aips' } '*ai-product-builder*' { 'certificados-grade-aipb' } default { 'certificado-veludo' } }
-  $certNota = if ($certImg -eq 'certificado-veludo') { 'PROVISÓRIO: o mockup ainda é o de Product Management. Falta o mockup do certificado desta formação.' } else { 'Grade em perspectiva com os certificados PM3 em português e inglês, com o desta formação no centro.' }
+  $certImg = switch -Wildcard ($cf.arquivo) { '*ai-product-specialist*' { 'certificados-grade-aips' } '*ai-product-builder*' { 'certificados-grade-aipb' } default { 'certificado-generico' } }
+  $certNota = if ($certImg -eq 'certificado-generico') { 'Certificado de exemplo sem o nome da formação.' } else { 'Grade em perspectiva com os certificados PM3 em português e inglês, com o desta formação no centro.' }
   $resumo = [IO.File]::ReadAllLines((Join-Path $cat ($cf.md + '.md')), $utf8)
   $durTxt = ''; $dedTxt = ''
   foreach ($l in $resumo) { if ($l -match 'Dura..o do conte.do\*\*: (\S+) .*Dedica..o estimada\*\*: (\S+)') { $durTxt = $Matches[1]; $dedTxt = $Matches[2] } }
@@ -413,7 +413,7 @@ $faqHtml    </div>
 <script src="assets/js/course.js?v=5"></script>
 <script src="assets/js/instrutores.js?v=6"></script>
 <script>window.EMENTA={curso:"$(JsEsc $nome)",tracking:"ementa $codigo",stats:"$(JsEsc $statsTxt).",capa:"assets/capas/$($cf.capa)-800.jpg"};</script>
-<script src="assets/js/ementa.js?v=8"></script>
+<script src="assets/js/ementa.js?v=9"></script>
 </body>
 </html>
 "@

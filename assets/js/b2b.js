@@ -1,4 +1,4 @@
-/* PM3 · PM3 para empresas · formulário de proposta (protótipo: nada é enviado) */
+/* PM3 · PM3 para empresas · formulário de proposta (envio ao HubSpot) */
 (function(){
   const form = document.getElementById('lead');
   if (!form) return;
@@ -20,6 +20,8 @@
     if (el.required && !v) return erro(el, 'Campo obrigatório'), false;
     if (el.type === 'email' && v && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return erro(el, 'E-mail inválido'), false;
     if (el.type === 'email' && LIVRES.test(v)) return erro(el, 'Use o seu e-mail corporativo'), false;
+    if (el.type === 'tel' && v.replace(/\D/g, '').length < 10) return erro(el, 'Informe o DDD e o número'), false;
+    if (el.name === 'nome' && !/\S\s+\S/.test(v)) return erro(el, 'Informe nome e sobrenome'), false;
     return erro(el, ''), true;
   };
   form.insertAdjacentHTML('beforeend', '<input type="text" name="_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">');
@@ -32,12 +34,21 @@
     const lgpd = form.querySelector('input[name=lgpd]');
     if (!lgpd.checked){ window.pm3Aviso && window.pm3Aviso('Marque o consentimento para continuar'); }
     if (!ok || !lgpd.checked){ (campos.find(c => c.closest('.field').classList.contains('err')) || lgpd).focus(); return; }
-    /* envio pelo PM3Forms (assets/js/forms.js), com o texto do consentimento registrado no HubSpot (LGPD) */
+    /* envio pelo PM3Forms (assets/js/forms.js), nos campos do formulário do site atual no HubSpot.
+       Interesse e desafio não têm campo lá: seguem no nome da página, que aparece no envio dentro do HubSpot */
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
-    const consentimento = lgpd.closest('label')?.textContent.replace(/\s+/g, ' ').trim();
+    const dados = () => {
+      const c = window.PM3Forms.ler(form), partes = c.nome.split(/\s+/);
+      const int = form.querySelector('input[name=interesse]:checked');
+      const pagina = ['PM3 para empresas', int && 'Interesse: ' + int.closest('label').textContent.trim(), c.mensagem && 'Desafio: ' + c.mensagem].filter(Boolean).join(' | ');
+      ['nome', 'interesse', 'mensagem', 'lgpd'].forEach(k => delete c[k]);
+      c.firstname = partes.shift(); c.lastname = partes.join(' ');
+      c.aceite_da_politica_de_privacidade__clonado_ = 'true';
+      return [c, pagina];
+    };
     const comForms = fn => window.PM3Forms ? Promise.resolve().then(fn)
-      : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=3'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }).then(fn);
-    comForms(() => window.PM3Forms.enviar('empresas', window.PM3Forms.ler(form), { form, consentimento }))
+      : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=4'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }).then(fn);
+    comForms(() => { const [c, pagina] = dados(); return window.PM3Forms.enviar('empresas', c, { form, pagina }); })
       .then(() => { form.classList.add('sent'); form.querySelector('.ok').focus?.(); })
       .catch(() => { window.pm3Aviso && window.pm3Aviso('Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.'); })
       .finally(() => { btn.disabled = false; });

@@ -259,6 +259,10 @@
 .p-main .aurora{opacity:.45}
 @media (min-width:861px){ .cx-hero.cx-pos::before{background-image:url('../img/certificado-pos-veludo-crop.jpg?v=3')} }
 @media (max-width:860px){ .cx-hero.cx-pos::before{background-image:url('../img/certificado-pos-veludo-crop.jpg?v=3')} }
+/* Tech Management e IA para Negócios: certificado de exemplo sem o nome do curso */
+.cx-hero.cx-pos.cx-gen::before{background-image:url('../img/certificado-pos-generico-crop.jpg?v=1')}
+/* celular: o certificado claro fica atrás do texto branco; escurecido para dar leitura */
+@media (max-width:860px){ .cx-hero.cx-pos::before{opacity:.28} }
 .pos-dark .pos-card .f-vis{background-position:center}
 .pos-dark .pos-card .f-vis{background-position:72% 30%}
 /* capas oficiais da FIAP nos cards, com o lockup e a tipografia fina das páginas dos cursos */

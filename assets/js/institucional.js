@@ -124,37 +124,6 @@
     $('#n-dep').textContent = dep.length;
   }
 
-  /* ---------- formulário de Seja instrutor (não envia nada no protótipo) ---------- */
-  const form = $('#f-instrutor');
-  if (form){
-    const err = (fld, msg) => { const w = fld.closest('.fld, .fchk'); w.classList.toggle('err', !!msg); const h = w.querySelector('.help'); if (h) h.textContent = msg || ''; return !msg; };
-    const valida = el => {
-      const v = (el.value || '').trim();
-      if (el.type === 'checkbox') return err(el, el.checked ? '' : 'Precisamos do seu aceite para entrar em contato.');
-      if (el.required && !v) return err(el, 'Campo obrigatório.');
-      if (el.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return err(el, 'Confira o e-mail.');
-      if (el.name === 'linkedin' && v && !/linkedin\.com\//i.test(v)) return err(el, 'Cole o link do seu perfil no LinkedIn.');
-      return err(el, '');
-    };
-    form.insertAdjacentHTML('beforeend', '<input type="text" name="_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">');
-    form.querySelectorAll('input, select, textarea').forEach(el => el.addEventListener('blur', () => { if (el.closest('.fld,.fchk')) valida(el); }));
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const campos = [...form.querySelectorAll('[required]')];
-      const ok = campos.map(valida).every(Boolean);
-      if (!ok){ form.querySelector('.err input, .err select, .err textarea')?.focus(); return; }
-      /* envio pelo PM3Forms (assets/js/forms.js), com o texto do consentimento (LGPD) */
-      const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
-      const consentimento = form.querySelector('input[name=lgpd]')?.closest('label')?.textContent.replace(/\s+/g, ' ').trim();
-      const comForms = fn => window.PM3Forms ? Promise.resolve().then(fn)
-        : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=3'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }).then(fn);
-      comForms(() => window.PM3Forms.enviar('instrutor', window.PM3Forms.ler(form), { form, consentimento }))
-        .then(() => { form.hidden = true; const fim = $('#f-ok'); fim.classList.add('show'); fim.querySelector('h2').focus(); })
-        .catch(() => { window.pm3Aviso && window.pm3Aviso('Não foi possível enviar agora. Tente de novo em instantes.'); })
-        .finally(() => { btn.disabled = false; });
-    });
-  }
-
   /* ---------- 404: busca vai para o catálogo ---------- */
   const nf = $('#nf-busca');
   if (nf) nf.addEventListener('submit', e => {

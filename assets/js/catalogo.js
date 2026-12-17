@@ -36,13 +36,12 @@ window.PM3_CATALOGO = (function(){
       quem: 'Para designers e PMs que precisam dominar o processo de design, da pesquisa à interface.' }
   ];
 
-  /* sprints: catálogo consolidado (44 itens) */
+  /* sprints: catálogo consolidado (43 itens; Tecnologia para Product Managers fora até ter página) */
   const S = (nome, area, h, obj, url) => ({ nome, area, h, obj, url: url || '#' });
   const SPRINTS = [
     S('Fundamentos de Gestão de Produtos','gestao',12,'As fases da gestão de produtos, da oportunidade ao discovery, priorização e entrega.','sprint-fundamentos-gestao-produtos.html'),
     S('Roadmap de Produto e Priorização','gestao',7,'Técnicas de priorização e roadmaps estratégicos orientados a resultados.','sprint-roadmap-priorizacao.html'),
     S('Técnicas de Pesquisa','gestao',11,'Métodos qualitativos e quantitativos para validar hipóteses sobre usuários e mercado.','sprint-tecnicas-pesquisa.html'),
-    S('Tecnologia para Product Managers','gestao',6,'Arquitetura, infraestrutura e desenvolvimento para colaborar com engenharia.'),
     S('PRD: Documento de Requisitos de Produto','gestao',3,'O PRD na prática para alinhar equipes e definir problemas.','sprint-prd.html'),
     S('Product Operations: fundamentos','gestao',4,'As bases para implementar Product Operations com foco no cliente.','sprint-product-ops-fundamentos.html'),
     S('Product Operations: estratégias avançadas','gestao',4,'Estruturar, posicionar e escalar Product Operations com impacto mensurável.','sprint-product-ops-avancado.html'),
@@ -89,7 +88,7 @@ window.PM3_CATALOGO = (function(){
   ];
 
   /* capa de cada sprint (assets/capas/sprints/), na mesma ordem da lista acima */
-  const CAPAS = ['fundamentos-gestao-produtos','roadmap-priorizacao','tecnicas-pesquisa','tecnologia-pms','prd','product-ops-fundamentos','product-ops-avancado','metodos-analise-dados','power-bi','excel','metricas-negocios','python','visualizacao-dashboards','teste-ab','sql','lgpd','problem-solving','vieses-analises','design-thinking','design-servico','ui-design','go-to-market','product-growth','product-marketing','aquisicao','sales-enablement','okrs','metodologias-ageis','gestao-processos','educacao-corporativa','negociacao-lideres','comunicacao-assertiva','apresentacao-slides','diversidade-inclusao','trabalho-remoto','gestao-tempo','lideranca-equipe','saude-mental','delegacao','feedback','ie-lideres','ie-trabalho','oratoria','tecnicas-negociacao','rag-produtos-ia','responsible-ai'];
+  const CAPAS = ['fundamentos-gestao-produtos','roadmap-priorizacao','tecnicas-pesquisa','prd','product-ops-fundamentos','product-ops-avancado','metodos-analise-dados','power-bi','excel','metricas-negocios','python','visualizacao-dashboards','teste-ab','sql','lgpd','problem-solving','vieses-analises','design-thinking','design-servico','ui-design','go-to-market','product-growth','product-marketing','aquisicao','sales-enablement','okrs','metodologias-ageis','gestao-processos','educacao-corporativa','negociacao-lideres','comunicacao-assertiva','apresentacao-slides','diversidade-inclusao','trabalho-remoto','gestao-tempo','lideranca-equipe','saude-mental','delegacao','feedback','ie-lideres','ie-trabalho','oratoria','tecnicas-negociacao','rag-produtos-ia','responsible-ai'];
   SPRINTS.forEach((s, i) => { s.capa = CAPAS[i]; });
   /* só a porta de entrada de produto leva o selo e o card em destaque */
   SPRINTS.forEach(s => { if (s.capa === 'fundamentos-gestao-produtos') s.destaque = 'Comece aqui'; });

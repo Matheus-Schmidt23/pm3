@@ -1,11 +1,12 @@
-/* PM3 · Panorama · formulário de acesso aos estudos (protótipo: nada é enviado)
+/* PM3 · Panorama · formulário de acesso aos estudos (envio ao HubSpot e entrega na página de estudos do hub)
    Como no hub atual, "Acessar estudo" abre um modal com o mesmo formulário, intitulado com o nome do estudo. */
 (function(){
   const base = document.getElementById('form');
   if (!base) return;
+  const ESTUDOS = 'https://panoramas.pm3.com.br/typ-estudos/';
   /* carrega o forms.js (envio ao HubSpot) só quando alguém envia */
   const comForms = fn => window.PM3Forms ? Promise.resolve().then(fn)
-    : new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=3'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); }).then(fn);
+    : new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=4'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); }).then(fn);
   base.insertAdjacentHTML('beforeend', '<input type="text" name="_site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">');
 
   const erro = (el, msg) => {
@@ -29,11 +30,16 @@
       if (!ok){ campos.find(c => c.closest('.field').classList.contains('err')).focus(); return; }
       /* envio pelo PM3Forms (assets/js/forms.js, carregado sob demanda); no modal, o nome do estudo vai junto */
       const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+      let noModal = false;
       comForms(() => {
         const campos = window.PM3Forms.ler(form);
-        const est = form.closest('[role=dialog]')?.querySelector('h2, h3')?.textContent.trim(); if (est) campos.pm3_estudo = est;
-        return window.PM3Forms.enviar('panorama', campos, { form });
-      }).then(() => { form.classList.add('sent'); form.querySelector('.ok').scrollIntoView({block:'nearest'}); })
+        const est = form.closest('[role=dialog]')?.querySelector('h2, h3')?.textContent.trim(); noModal = !!est;
+        return window.PM3Forms.enviar('panorama', campos, { form, pagina: est && 'Panorama · ' + est });
+      }).then(r => {
+        form.classList.add('sent'); form.querySelector('.ok').scrollIntoView({block:'nearest'});
+        /* entrega: a mesma página do hub atual; um instante para os eventos de medição saírem */
+        if (r && r.enviado) setTimeout(() => { location.href = ESTUDOS + (noModal ? '#outras-edicoes' : ''); }, 900);
+      })
         .catch(() => { window.pm3Aviso && window.pm3Aviso('Não foi possível enviar agora. Tente de novo em instantes.'); })
         .finally(() => { btn.disabled = false; });
     });

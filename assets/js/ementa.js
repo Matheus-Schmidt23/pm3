@@ -131,8 +131,8 @@
       pm3_b2c_area_de_interesse: campo('pm3_b2c_area_de_interesse').value,
       pm3__segmento: 'B2C', pm3_b2c_form_name_tracking: hs ? hs.rastreio : tracking
     };
-    /* envio pelo PM3Forms (assets/js/forms.js): formações, sprints e pós têm formulários diferentes no HubSpot */
-    const chave = /^ementa sprint/.test(tracking) ? 'ementa-sprint' : /^ebook pos/.test(tracking) ? 'ebook-pos' : 'ementa';
+    /* envio pelo PM3Forms (assets/js/forms.js): cada formação tem o seu formulário no HubSpot */
+    const chave = 'ementa';
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     comForms(() => window.PM3Forms.enviar(chave, carga, { form, guid: hs && hs.guid }))
       .then(r => {
@@ -146,6 +146,6 @@
   /* carrega o forms.js só quando alguém envia (evita mais um script nas 58 páginas com ementa) */
   function comForms(fn){
     if (window.PM3Forms) return Promise.resolve().then(fn);
-    return new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=3'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); }).then(fn);
+    return new Promise((ok, erro) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=4'; s.onload = ok; s.onerror = erro; document.head.appendChild(s); }).then(fn);
   }
 })();

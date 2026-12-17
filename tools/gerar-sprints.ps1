@@ -222,9 +222,10 @@ $($figs -join "`n")
     $t = $t.Replace('<script src="assets/js/instrutores.js?v=6"></script>' + "`n", '')
   }
 
-  # 6 · certificado (mockup ainda é o de Fundamentos)
+  # 6 · certificado (imagem de exemplo sem o nome do curso)
+  $t = $t.Replace('certificado-sprint-gp-veludo', 'certificado-sprint-generico')
   $t = Troca $t 'Ao concluir o curso, você recebe o certificado PM3 de Fundamentos de Gestão de Produtos, com o nome do curso, pronto para o LinkedIn e o currículo.' ("Ao concluir o curso, você recebe o certificado PM3 de " + (Esc $nome) + ', com o nome do curso, pronto para o LinkedIn e o currículo.')
-  $t = Troca $t 'data-nota="Mockup do certificado deste curso. Para outro curso' 'data-nota="PROVISÓRIO: o mockup ainda é o do curso rápido Fundamentos de Gestão de Produtos; gerar o deste curso. Para outro curso'
+  $t = Troca $t 'data-nota="Mockup do certificado deste curso. Para outro curso' 'data-nota="Certificado de exemplo sem o nome do curso. Para outro curso'
 
   # 7 · FAQ
   $faq = [System.Collections.ArrayList]@()
@@ -266,7 +267,7 @@ $((($faq | ForEach-Object { '  {"@type":"Question","name":"' + (JsEsc $_[0]) + '
   $t = [regex]::Replace($t, '\s*<script>window\.EMENTA=.*?</script>', '')
   $t = [regex]::Replace($t, '\s*<script src="assets/js/ementa\.js[^"]*"></script>', '')
 
-  if ($t -match 'Fundamentos de Gestão de Produtos' -and $t -notmatch 'PROVISÓRIO') { Write-Warning "$arqHtml cita Fundamentos" }
+  if ($t -match 'Fundamentos de Gestão de Produtos' -and $t -notmatch 'Certificado de exemplo') { Write-Warning "$arqHtml cita Fundamentos" }
   $t = Add-ProvaSocial $t
   [IO.File]::WriteAllText((Join-Path $proto $arqHtml), $t, $utf8)
   $feitas += [pscustomobject]@{ arq = $arqHtml; nome = $nome; h = $h; mod = $nm; instr = $pessoas.Count; cases = $cases.Count }

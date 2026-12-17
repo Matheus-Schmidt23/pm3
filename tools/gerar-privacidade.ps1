@@ -100,7 +100,7 @@ $($body.TrimEnd())
 
 </main>
 
-<script src="assets/js/institucional.js?v=4"></script>
+<script src="assets/js/institucional.js?v=6"></script>
 <script src="assets/js/layout.js?v=72"></script>
 </body>
 </html>

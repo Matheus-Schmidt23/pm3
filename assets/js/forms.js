@@ -21,16 +21,14 @@ window.PM3_FORMS = window.PM3_FORMS || {
        (GUID, form_name_tracking e PDF em assets/js/ementa.js); o HubSpot devolve o link do PDF depois do envio.
        O GUID abaixo (Product Management) só vale se a página não informar o seu. */
     'ementa':        { guid: '0b7f669e-9985-4903-88d4-94d83ab4457d', segmento: 'B2C', envio: 'producao' },
-    /* ementa das sprints: hoje é RD Station (um formulário por sprint). Definir o GUID se migrar para o HubSpot */
-    'ementa-sprint': { guid: '', segmento: 'B2C' },
-    /* e-book das pós (Digital Product Management, Tech Management, IA para Negócios) */
-    'ebook-pos':     { guid: '', segmento: 'B2C' },
-    /* Panorama 2026-2027: confirmar o GUID do hub atual e os nomes internos de momento e área */
-    'panorama':      { guid: '', segmento: 'B2C', mapa: { whatsapp: 'hs_whatsapp_phone_number' } },
-    /* PM3 para empresas: formulário atual do site; os campos time e interesse precisam existir no HubSpot */
-    'empresas':      { guid: 'ed78afa1-ddcb-46b4-a14d-f270641d163a', segmento: 'B2B', mapa: { nome: 'firstname', empresa: 'company', mensagem: 'message' } },
-    /* Seja instrutor: não existe hoje; criar no HubSpot (linkedin, área, tema e formato como propriedades novas) */
-    'instrutor':     { guid: '', segmento: 'Instrutor', mapa: { nome: 'firstname', cargo: 'jobtitle' } }
+    /* Panorama: EM PRODUÇÃO, o mesmo formulário de panoramas.pm3.com.br (conferido em 17/12/2026) */
+    'panorama':      { guid: '37d4b56d-1182-4161-bc16-9073f8e9cb42', segmento: 'B2C', envio: 'producao',
+                       fixos: { pm3_b2c_form_name_tracking: 'panoramas e estudos' },
+                       mapa: { whatsapp: 'hs_whatsapp_phone_number', momento: 'pm3_b2c_momento_de_carreira', area: 'pm3_b2c_area_de_interesse' } },
+    /* PM3 para empresas: EM PRODUÇÃO, formulário do site atual. O HubSpot exige nome, sobrenome, e-mail, telefone,
+       empresa, cargo, porte e aceite. Interesse e desafio não existem no formulário: vão no nome da página do envio (b2b.js) */
+    'empresas':      { guid: 'ed78afa1-ddcb-46b4-a14d-f270641d163a', segmento: 'B2B', envio: 'producao',
+                       fixos: { pm3_b2c_form_name_tracking: 'b2b levantada de mao - mql' } }
   }
 };
 
@@ -68,11 +66,11 @@ window.PM3Forms = (function(){
   /* monta o pacote no formato da API v3 do HubSpot */
   const pacote = (chave, campos, opt) => {
     const f = C.forms[chave] || {}, mapa = f.mapa || {};
-    const todos = Object.assign({}, campos, utms());
+    const todos = Object.assign({}, f.fixos, campos, utms());
     if (f.segmento && !('pm3__segmento' in todos)) todos.pm3__segmento = f.segmento;
     const fields = Object.entries(todos).filter(([k, v]) => v !== '' && v != null && k !== 'lgpd' && k !== '_site')
       .map(([k, v]) => ({ objectTypeId: '0-1', name: mapa[k] || k, value: String(v) }));
-    const p = { fields, context: { pageUri: location.href, pageName: document.title } };
+    const p = { fields, context: { pageUri: location.href, pageName: (opt && opt.pagina) || document.title } };
     const hutk = cookie('hubspotutk'); if (hutk) p.context.hutk = hutk;
     if (opt && opt.consentimento) p.legalConsentOptions = { consent: { consentToProcess: true, text: opt.consentimento } };
     return p;

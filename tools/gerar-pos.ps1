@@ -331,9 +331,10 @@ $($mods -join "`n")
   # 8 · coordenação: só na página mãe (pos-tech.html); o modelo já vem sem a seção
 
   # certificado, barra de compra e e-book
-  $t = Troca $t 'e o curso por Digital Product Management.' "e o curso por Digital Product Management. PROVISÓRIO: o mockup ainda mostra Digital Product Management; gerar a versão de $($c.nome)."
+  $t = Troca $t 'e o curso por Digital Product Management.' 'e o curso por Digital Product Management. Nesta página, a imagem não traz o nome do curso.'
+  $t = Troca $t 'cx-hero cx-pos"' 'cx-hero cx-pos cx-gen"'
   $t = Troca $t '<small>Pós Tech Digital Product Management</small>' "<small>Pós Tech $($c.nome)</small>"
-  $t = Troca $t 'curso:"Digital Product Management",tracking:"ebook pos digital-product-management"' ('curso:"' + $c.nome + '",tracking:"ebook pos ' + $c.slug + '"')
+  $t = Troca $t 'P%C3%B3s%20Tech%20Digital%20Product%20Management' ('P%C3%B3s%20Tech%20' + [uri]::EscapeDataString($c.nome))
 
   if ($t -match 'Digital Product Management' -and ($t -split 'Digital Product Management').Count -gt 3) { Write-Warning "$($c.arq): ainda cita Digital Product Management $((($t -split 'Digital Product Management').Count) - 1)x" }
   [IO.File]::WriteAllText((Join-Path $proto $c.arq), $t, $utf8)
