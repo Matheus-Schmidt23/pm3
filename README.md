@@ -39,6 +39,7 @@ Depois acesse http://localhost:5173/. Em qualquer página, o botão **Por quê?*
 
 ## Observações
 
+- Depois de editar páginas, `layout.js`, `catalogo.js` ou rodar um gerador: `tools\otimizar.ps1`. Para montar o site final em `dist/`: `tools\gerar-producao.ps1`.
 - Protótipo com `noindex`. Preços, números e textos marcados nas notas ainda precisam de confirmação.
 - O formulário de empresas não envia dados.
 - Fotos e texturas vêm do Design System PM3 (imagens geradas por IA e de banco de imagens): confirmar direitos de uso antes de qualquer publicação externa.

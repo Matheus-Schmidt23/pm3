@@ -7,6 +7,7 @@
 # A página de Product Management é feita à mão e não é gerada aqui.
 $ErrorActionPreference = 'Stop'
 $proto = Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot 'pre-render.ps1')
 . (Join-Path $PSScriptRoot 'prova-social.ps1')  # carrossel de depoimentos (Add-ProvaSocial)
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $cat = Join-Path (Resolve-Path 'C:\Users\Administrador\Desktop\Vibecoding\00. DADOS PM3\Cat*logo de cursos').Path 'formacoes'
@@ -48,7 +49,7 @@ $COLOGO = @{
 $CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>'
 $ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg>'
 $DOC = '<svg class="ic-doc" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h7l4 4v12H5z"/><path d="M12 2v4h4M10.5 9v5M8.2 12l2.3 2.3 2.3-2.3"/></svg>'
-$LOUROS = [IO.File]::ReadAllText((Join-Path $proto 'formacao-product-manager.html'), $utf8)
+$LOUROS = Remove-PreRender ([IO.File]::ReadAllText((Join-Path $proto 'formacao-product-manager.html'), $utf8))
 if ($LOUROS -notmatch '(?s)(<svg class="lr".*?</svg>)') { throw 'louros não encontrados no modelo' }
 $LOUROS = $Matches[1]
 
@@ -193,7 +194,7 @@ foreach ($cf in $cfgs) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Formação $($nomeH): curso online com certificado | PM3</title>
+<title>Formação $($nomeH): curso com certificado | PM3</title>
 <meta name="description" content="$(Esc $cf.desc)">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="$($cf.canonical)">
@@ -205,11 +206,11 @@ foreach ($cf in $cfgs) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Rubik:wght@400;500&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css?v=2">
-<link rel="stylesheet" href="assets/css/base.css?v=33">
+<link rel="stylesheet" href="assets/css/base.css?v=36">
 <link rel="stylesheet" href="assets/css/components.css?v=9">
 <link rel="stylesheet" href="assets/css/course.css?v=31">
 <link rel="stylesheet" href="assets/css/ementa.css?v=2">
-<link rel="stylesheet" href="assets/css/certificado.css?v=14">
+<link rel="stylesheet" href="assets/css/certificado.css?v=15">
 <link rel="stylesheet" href="assets/css/instrutores.css?v=5">
 <link rel="stylesheet" href="assets/css/planos.css?v=2">
 <script type="application/ld+json">
@@ -408,11 +409,11 @@ $faqHtml    </div>
   <a class="btn btn-light btn-sm" href="#investimento" tabindex="-1">Inscrever</a>
 </div>
 
-<script src="assets/js/layout.js?v=66"></script>
+<script src="assets/js/layout.js?v=72"></script>
 <script src="assets/js/course.js?v=5"></script>
 <script src="assets/js/instrutores.js?v=6"></script>
 <script>window.EMENTA={curso:"$(JsEsc $nome)",tracking:"ementa $codigo",stats:"$(JsEsc $statsTxt).",capa:"assets/capas/$($cf.capa)-800.jpg"};</script>
-<script src="assets/js/ementa.js?v=7"></script>
+<script src="assets/js/ementa.js?v=8"></script>
 </body>
 </html>
 "@
@@ -428,3 +429,4 @@ $faqHtml    </div>
   [IO.File]::WriteAllText((Join-Path $proto $cf.arquivo), $html, $utf8)
   "{0,-40} {1,3}h {2} mod {3,3} aulas {4,2} instrutores" -f $cf.arquivo, $horas, $nMods, $aulas, $lista.Count
 }
+"agora rode tools\otimizar.ps1: grava cabeçalho, rodapé, metadados e dados estruturados nas páginas"

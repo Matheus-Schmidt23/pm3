@@ -4,6 +4,7 @@
 # Rodar na pasta prototipo:  & ".\tools\gerar-kit.ps1"
 $ErrorActionPreference = 'Stop'
 $proto = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'pre-render.ps1')
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 function Esc([string]$s) { if ($null -eq $s) { return '' }; $s.Replace('&','&amp;').Replace('<','&lt;').Replace('>','&gt;').Replace('"','&quot;') }
 function Slug([string]$s) { ((($s.Normalize([Text.NormalizationForm]::FormD) -replace '\p{Mn}','').ToLower()) -replace '[^a-z0-9]+','-').Trim('-') }
@@ -43,8 +44,8 @@ $html = @"
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kit de ferramentas para Product Managers: $total ferramentas em $ncats categorias | PM3</title>
-<meta name="description" content="Curadoria da PM3 com $total ferramentas gringas e brasileiras usadas por Product Managers no dia a dia: dados de produto, roadmaps, protótipos, testes A/B, onboarding, pesquisa e mais.">
+<title>Ferramentas para Product Managers: $total opções | PM3</title>
+<meta name="description" content="$total ferramentas para Product Managers em $ncats categorias: dados de produto, roadmaps, protótipos, testes A/B, onboarding e pesquisa.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://pm3.com.br/ferramentas-para-product-managers-pm3/">
 <meta property="og:title" content="Kit de ferramentas para Product Managers | PM3">
@@ -54,9 +55,9 @@ $html = @"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Rubik:wght@400;500&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css?v=2">
-<link rel="stylesheet" href="assets/css/base.css?v=33">
+<link rel="stylesheet" href="assets/css/base.css?v=36">
 <link rel="stylesheet" href="assets/css/components.css?v=10">
-<link rel="stylesheet" href="assets/css/institucional.css?v=7">
+<link rel="stylesheet" href="assets/css/institucional.css?v=8">
 <link rel="stylesheet" href="assets/css/kit.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -122,7 +123,7 @@ $($cards -join "`n")
 
 </main>
 
-<script src="assets/js/layout.js?v=66"></script>
+<script src="assets/js/layout.js?v=72"></script>
 <script>
 /* filtro por categoria + busca por nome */
 (function(){
@@ -149,3 +150,4 @@ $($cards -join "`n")
 "@
 [IO.File]::WriteAllText((Join-Path $proto 'ferramentas.html'), $html, $utf8)
 "ferramentas.html: $ncats categorias, $total ferramentas"
+"agora rode tools\otimizar.ps1: grava cabeçalho, rodapé, metadados e dados estruturados nas páginas"

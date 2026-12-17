@@ -46,9 +46,9 @@ window.PM3Forms = (function(){
   const cookie = n => (document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1] || '';
   const consentiu = () => { try { return localStorage.getItem('pm3_consent') === 'aceitar'; } catch(e){ return false; } };
 
-  /* rastreamento do HubSpot: só com envio real e consentimento */
+  /* rastreamento do HubSpot: só com envio real e consentimento. Com o GTM ligado, quem carrega é a tag do GTM (evita carregar duas vezes) */
   const rastreio = () => {
-    if (!algumReal() || !consentiu() || document.getElementById('hs-script-loader')) return;
+    if ((window.PM3Track && window.PM3Track.temGTM) || !algumReal() || !consentiu() || document.getElementById('hs-script-loader')) return;
     const s = document.createElement('script'); s.id = 'hs-script-loader'; s.async = true; s.defer = true;
     s.src = 'https://js.hs-scripts.com/' + C.portal + '.js'; document.head.appendChild(s);
   };
@@ -62,7 +62,8 @@ window.PM3Forms = (function(){
   };
   document.querySelectorAll('form[data-hs]').forEach(armadilha);
 
-  const utms = () => { const q = new URLSearchParams(location.search), o = {}; ['utm_source','utm_medium','utm_campaign','utm_term','utm_content'].forEach(k => { if (q.get(k)) o[k] = q.get(k); }); return o; };
+  /* UTMs da visita inteira (tracking.js), não só as da URL atual */
+  const utms = () => window.PM3Track ? window.PM3Track.utms() : {};
 
   /* monta o pacote no formato da API v3 do HubSpot */
   const pacote = (chave, campos, opt) => {
@@ -82,8 +83,6 @@ window.PM3Forms = (function(){
     if (opt.form && opt.form.querySelector('input[name="_site"]')?.value) return Promise.resolve({ ignorado: 'armadilha' });
     const p = pacote(chave, campos, opt), m = modo(chave);
     const guid = m === 'teste' ? C.formTeste : (opt.guid || (C.forms[chave] || {}).guid);
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: 'generate_lead', form_key: chave, form_mode: m });
     if (m === 'simulado' || !guid){
       if (m !== 'simulado') console.warn('[PM3Forms] "' + chave + '" sem GUID do HubSpot: nada enviado.');
       console.info('[PM3Forms] ' + (m === 'simulado' ? 'modo simulado' : 'sem GUID') + ' · ' + chave + ' → portal ' + C.portal + ' / ' + (guid || '(sem GUID)'), p);
@@ -92,7 +91,11 @@ window.PM3Forms = (function(){
     }
     return fetch('https://api.hsforms.com/submissions/v3/integration/submit/' + C.portal + '/' + guid, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p)
-    }).then(r => r.ok ? r.json().then(j => ({ enviado: true, resposta: j })) : r.text().then(t => { console.error('[PM3Forms] HubSpot recusou', r.status, t); throw new Error('hubspot ' + r.status); }));
+    }).then(r => r.ok ? r.json().catch(() => ({})).then(j => {
+      /* lead só depois que o HubSpot confirma; no modo teste não conta */
+      if (m === 'producao' && window.PM3Track) window.PM3Track.lead(campos.pm3_b2c_form_name_tracking || chave, { form_key: chave });
+      return { enviado: true, resposta: j };
+    }) : r.text().then(t => { if (window.PM3Track) window.PM3Track.evento('form_error', { form_name: campos.pm3_b2c_form_name_tracking || chave, error_code: r.status }); console.error('[PM3Forms] HubSpot recusou', r.status, t); throw new Error('hubspot ' + r.status); }));
   };
 
   /* lê os campos de um <form> (checkbox vira true/false) */

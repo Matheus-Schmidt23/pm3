@@ -213,7 +213,7 @@
       if (st.ord === 'az') r = [...r].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
       const filtrando = st.q || st.tipo.size || st.area.size || st.dur;
       $('#cnt').innerHTML = `${r.length} <span>${r.length === 1 ? 'curso' : 'cursos'}${filtrando ? (r.length === 1 ? ' encontrado' : ' encontrados') : ' no catálogo'}</span>`;
-      $('#cgrid').innerHTML = r.length ? r.slice(0, limite).map(card).join('')
+      $('#cgrid').innerHTML = r.length ? r.map((i, k) => k < limite ? card(i) : card(i).replace('<a class', '<a hidden class')).join('')
         : `<div class="empty"><b>Nenhum curso com esses filtros</b>Remova um filtro ou busque outro termo.</div>`;
       const resta = Math.max(0, r.length - limite);
       $('#fx-mais').hidden = !resta;

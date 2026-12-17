@@ -5,6 +5,7 @@
 # Rodar na pasta prototipo:  & ".\tools\gerar-sprints.ps1"
 $ErrorActionPreference = 'Stop'
 $proto = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'pre-render.ps1')
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 Add-Type -AssemblyName PresentationCore, WindowsBase
 . (Join-Path $PSScriptRoot 'logos-cases.ps1')  # CaseItem: nome da empresa → logo
@@ -37,7 +38,7 @@ function Linhas([string]$s) {
   ($ls | ForEach-Object { Esc $_ }) -join '<br>'
 }
 
-$modelo = [IO.File]::ReadAllText((Join-Path $proto 'sprint-fundamentos-gestao-produtos.html'), $utf8)
+$modelo = (Remove-PreRender ([IO.File]::ReadAllText((Join-Path $proto 'sprint-fundamentos-gestao-produtos.html'), $utf8))).Replace("`r`n", "`n")
 $dadosSite = Get-Content (Join-Path $PSScriptRoot 'sprints-wp.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 $SITE = @{}; foreach ($s in $dadosSite) { $SITE[(Norm $s.titulo)] = $s }
 
@@ -115,7 +116,6 @@ foreach ($sp in $SP) {
   $t = $t.Replace('https://pm3.com.br/sprints/gestao-produtos/curso-fundamentos-gestao-produtos/', $d.url)
   $t = Troca $t '<meta property="og:title" content="Curso rápido Fundamentos de Gestão de Produtos | PM3">' ('<meta property="og:title" content="Curso rápido ' + (Esc $nome) + ' | PM3">')
   $t = [regex]::Replace($t, '<meta property="og:description" content="[^"]*">', { '<meta property="og:description" content="' + (Esc $obj) + '">' })
-  $t = Troca $t 'og/sprint-fundamentos-gestao-produtos.jpg' "og/sprint-$($sp.capa).jpg"
   $t = Troca $t '<body data-page="sprint-fundamentos-gestao-produtos">' "<body data-page=`"sprint-$($sp.capa)`">"
   $t = [regex]::Replace($t, '<!--\s*MODELO DE PÁGINA DE CURSO.*?-->', "<!--`n  PÁGINA DA SPRINT $($nome.ToUpper()), gerada por tools/gerar-sprints.ps1 a partir de sprint-fundamentos-gestao-produtos.html (mesmo modelo).`n  Conteúdo: página atual $($d.url) (módulos, tópicos, cases e instrutores), extraído em tools/sprints-wp.json.`n  Para mudar, edite os dados ou o script e rode de novo; não edite este HTML à mão.`n-->", 'Singleline')
   $t = Troca $t "assets/capas/sprints/fundamentos-gestao-produtos.jpg')" "assets/capas/sprints/$($sp.capa).jpg')"
@@ -273,3 +273,4 @@ $((($faq | ForEach-Object { '  {"@type":"Question","name":"' + (JsEsc $_[0]) + '
 }
 $feitas | Format-Table -AutoSize | Out-String -Width 200
 "páginas: $($feitas.Count)"
+"agora rode tools\otimizar.ps1: grava cabeçalho, rodapé, metadados e dados estruturados nas páginas"

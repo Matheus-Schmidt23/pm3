@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><title>Captura do conteúdo montado em JavaScript</title></head>
+<body><pre id="saida"></pre>
+<script>
+/* Aberto pelo Chrome sem janela (tools/otimizar.ps1): carrega cada página num iframe, copia o HTML que os scripts montam
+   e devolve tudo em JSON (base64). ?lista=arquivo:id,id;arquivo:id */
+(async () => {
+  const pedidos = new URLSearchParams(location.search).get('lista').split(';').map(p => { const [f, ids] = p.split(':'); return [f, ids.split(',')]; });
+  const out = {};
+  for (const [f, ids] of pedidos){
+    const fr = document.createElement('iframe'); fr.width = 1440; fr.height = 900;
+    await new Promise(r => { fr.onload = r; fr.src = '../' + f + '?captura=1'; document.body.append(fr); });
+    const d = fr.contentDocument; out[f] = {};
+    for (const id of ids){
+      const el = id === '@header' ? d.querySelector('.site-header') : id === '@footer' ? d.querySelector('.site-footer') : d.getElementById(id);
+      const c = el.cloneNode(true);
+      [c, ...c.querySelectorAll('*')].forEach(n => { n.classList.remove('in', 'gtm-header-main-menu', 'gtm-footer-menu', 'gtm-header-login', 'gtm-sprints-cards'); if (n.getAttribute('class') === '') n.removeAttribute('class'); n.removeAttribute('data-sem-viuva'); n.removeAttribute('data-txt'); });
+      out[f][id] = id[0] === '@' ? c.outerHTML : c.innerHTML;
+    }
+    fr.remove();
+  }
+  document.getElementById('saida').textContent = btoa(Array.from(new TextEncoder().encode(JSON.stringify(out)), b => String.fromCharCode(b)).join(''));
+  document.title = 'pronto';
+})();
+</script></body></html>

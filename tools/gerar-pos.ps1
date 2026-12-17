@@ -4,8 +4,9 @@
 # Rodar na pasta prototipo:  & ".\tools\gerar-pos.ps1"
 $ErrorActionPreference = 'Stop'
 $proto = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'pre-render.ps1')
 $utf8 = New-Object System.Text.UTF8Encoding($false)
-$modelo = [IO.File]::ReadAllText((Join-Path $proto 'pos-digital-product-management.html'), $utf8)
+$modelo = Remove-PreRender ([IO.File]::ReadAllText((Join-Path $proto 'pos-digital-product-management.html'), $utf8))
 
 function Esc([string]$s) { $s.Replace('&','&amp;').Replace('<','&lt;').Replace('>','&gt;') }
 function Entre([string]$t, [string]$ini, [string]$fim, [string]$novo) {
@@ -84,7 +85,7 @@ $COORD_LEAD = 'Direção de Pós-Graduação Digital da FIAP e uma coordenação
 # Decisão (2026-11-20): a faixa de coordenação fica só na página mãe (pos-tech.html); as páginas de cada pós não têm a seção.
 # 1) página mãe: coordenação completa, seção 7
 $hubPath = Join-Path $proto 'pos-tech.html'
-$hub = [IO.File]::ReadAllText($hubPath, $utf8)
+$hub = Remove-PreRender ([IO.File]::ReadAllText($hubPath, $utf8))
 $hub = Entre $hub '<!-- 7 · COORDENAÇÃO -->' '<!-- 9 · FAQ -->' ((CoordBlock '' $COORD_LEAD).Replace('<!-- 8 · COORDENAÇÃO -->', '<!-- 7 · COORDENAÇÃO -->'))
 [IO.File]::WriteAllText($hubPath, $hub, $utf8)
 # 2) modelo (Digital Product Management): sem a seção, sem o link no submenu e kickers renumerados
@@ -103,7 +104,7 @@ $CURSOS = @(
   slug = 'tech-management'; arq = 'pos-tech-management.html'; nome = 'Tech Management'
   h1 = 'Tech<br><span class="l2">Management</span>'
   titulo = 'Pós Tech em Tech Management: PM3 + FIAP, Grupo Alun | PM3'
-  desc = 'Pós-graduação 100% digital e hands-on em Tech Management, da PM3 com a FIAP, no Grupo Alun: formação de Tech Lead que conecta liderança técnica e estratégia de negócio. 360 horas, 10 meses e 5 fases.'
+  desc = 'Pós-graduação digital em Tech Management, da PM3 com a FIAP: liderança técnica e estratégia de negócio. 360 horas em 10 meses.'
   ogdesc = 'Lidere times e conecte tecnologia com negócio gerando valor. Formação de Tech Lead: 360 horas, 10 meses.'
   ldDesc = 'Pós-graduação para formar Tech Leads: gestão de times de alta performance, comunicação, finanças, arquitetura, governança e IA na liderança técnica.'
   heroLead = 'Lidere times e conecte tecnologia com negócio gerando valor. Uma formação de Tech Lead da PM3 com a FIAP, no Grupo Alun.'
@@ -175,7 +176,7 @@ $CURSOS = @(
   slug = 'ia-para-negocios'; arq = 'pos-ia-para-negocios.html'; nome = 'IA para Negócios'; coverB = '1.2'
   h1 = 'IA para<br><span class="l2">Negócios</span>'
   titulo = 'Pós Tech em IA para Negócios: PM3 + FIAP, Grupo Alun | PM3'
-  desc = 'Pós-graduação 100% digital e hands-on em IA para Negócios, da PM3 com a FIAP, no Grupo Alun: gestão estratégica e liderança com IA, da estratégia ao go-to-market. 360 horas, 10 meses e 5 fases.'
+  desc = 'Pós-graduação digital em IA para Negócios, da PM3 com a FIAP: gestão estratégica e liderança com IA. 360 horas em 10 meses.'
   ogdesc = 'Lidere a transformação dos negócios com IA: estratégia, liderança e decisões orientadas por dados. 360 horas, 10 meses.'
   ldDesc = 'Pós-graduação em gestão estratégica e liderança com IA: estratégia, inteligência competitiva, agentes de IA, dados e go-to-market.'
   heroLead = 'Lidere a transformação dos negócios com IA: estratégia, liderança e decisões orientadas por dados. Uma pós-graduação da PM3 com a FIAP, no Grupo Alun.'
@@ -241,12 +242,11 @@ foreach ($c in $CURSOS) {
   $url = "https://pm3.com.br/pos-tech/$($c.slug)/"
 
   # cabeçalho, SEO e dados estruturados
-  $t = Troca $t 'Pós Tech em Digital Product Management: PM3 + FIAP, Grupo Alun | PM3' $c.titulo
+  $t = Troca $t '<title>Pós Tech em Digital Product Management | PM3 + FIAP</title>' "<title>$($c.titulo)</title>"
   $t = [regex]::Replace($t, '<meta name="description" content="[^"]*">', '<meta name="description" content="' + $c.desc + '">')
   $t = Troca $t 'https://pm3.com.br/pos-tech/digital-product-management/' $url
   $t = Troca $t 'Pós Tech em Digital Product Management | PM3 + FIAP · Grupo Alun' "Pós Tech em $($c.nome) | PM3 + FIAP · Grupo Alun"
   $t = [regex]::Replace($t, '<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="' + $c.ogdesc + '">')
-  $t = Troca $t 'og/pos-digital-product-management.jpg' "og/pos-$($c.slug).jpg"
   $t = Troca $t '"name":"Digital Product Management","item"' ('"name":"' + $c.nome + '","item"')
   $t = Troca $t '"name":"Pós Tech em Digital Product Management","courseCode":"Digital Product Management"' ('"name":"Pós Tech em ' + $c.nome + '","courseCode":"' + $c.nome + '"')
   $t = [regex]::Replace($t, '("courseCode":"[^"]*",\s*"description":")[^"]*"', '${1}' + $c.ldDesc + '"')
@@ -340,3 +340,4 @@ $($mods -join "`n")
   $nd = ($c.fases | ForEach-Object { $_.d.Count } | Measure-Object -Sum).Sum
   "{0,-28} 5 fases, {1} disciplinas" -f $c.arq, $nd
 }
+"agora rode tools\otimizar.ps1: grava cabeçalho, rodapé, metadados e dados estruturados nas páginas"

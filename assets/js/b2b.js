@@ -36,7 +36,7 @@
     const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
     const consentimento = lgpd.closest('label')?.textContent.replace(/\s+/g, ' ').trim();
     const comForms = fn => window.PM3Forms ? Promise.resolve().then(fn)
-      : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=2'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }).then(fn);
+      : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=3'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }).then(fn);
     comForms(() => window.PM3Forms.enviar('empresas', window.PM3Forms.ler(form), { form, consentimento }))
       .then(() => { form.classList.add('sent'); form.querySelector('.ok').focus?.(); })
       .catch(() => { window.pm3Aviso && window.pm3Aviso('Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.'); })

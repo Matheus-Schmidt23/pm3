@@ -57,7 +57,7 @@
       const q = norm(st.q);
       const r = lista.filter(p => (!st.a || p.areas.includes(st.a)) && (!st.f || p.cursos.includes(st.f)) &&
         (!q || norm(p.n + ' ' + p.c + ' ' + p.e + ' ' + p.cursos.join(' ')).includes(q)));
-      grid.innerHTML = r.slice(0, limite).map(card).join('');
+      grid.innerHTML = r.map((p, k) => k < limite ? card(p) : card(p).replace('<article', '<article hidden')).join('');
       $('#fcount').textContent = r.length === 1 ? '1 instrutor' : `${r.length} instrutores`;
       $('#ins-empty').classList.toggle('show', !r.length);
       mais.hidden = r.length <= limite;
@@ -147,7 +147,7 @@
       const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
       const consentimento = form.querySelector('input[name=lgpd]')?.closest('label')?.textContent.replace(/\s+/g, ' ').trim();
       const comForms = fn => window.PM3Forms ? Promise.resolve().then(fn)
-        : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=2'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }).then(fn);
+        : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'assets/js/forms.js?v=3'; s.onload = res; s.onerror = rej; document.head.appendChild(s); }).then(fn);
       comForms(() => window.PM3Forms.enviar('instrutor', window.PM3Forms.ler(form), { form, consentimento }))
         .then(() => { form.hidden = true; const fim = $('#f-ok'); fim.classList.add('show'); fim.querySelector('h2').focus(); })
         .catch(() => { window.pm3Aviso && window.pm3Aviso('Não foi possível enviar agora. Tente de novo em instantes.'); })

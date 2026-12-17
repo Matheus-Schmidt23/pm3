@@ -2,6 +2,7 @@
 # trocando só os dados da empresa (SOMOS 3 INTERNET S.A. → AOVS Sistemas de Informática S.A., Grupo Alura).
 $sp = $PSScriptRoot
 $proto = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'pre-render.ps1')
 $utf8 = New-Object Text.UTF8Encoding $false
 $EMP = 'AOVS Sistemas de Informática S.A.'
 $lines = [IO.File]::ReadAllLines("$sp\politica-privacidade-original.txt", $utf8) | % { $_.Trim() } | ? { $_ -ne '' -and $_ -notmatch '^<div' }
@@ -59,9 +60,9 @@ $html = @"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Rubik:wght@400;500&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/tokens.css?v=2">
-<link rel="stylesheet" href="assets/css/base.css?v=35">
+<link rel="stylesheet" href="assets/css/base.css?v=36">
 <link rel="stylesheet" href="assets/css/components.css?v=9">
-<link rel="stylesheet" href="assets/css/institucional.css?v=7">
+<link rel="stylesheet" href="assets/css/institucional.css?v=8">
 <link rel="stylesheet" href="assets/css/legal.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -100,9 +101,10 @@ $($body.TrimEnd())
 </main>
 
 <script src="assets/js/institucional.js?v=4"></script>
-<script src="assets/js/layout.js?v=71"></script>
+<script src="assets/js/layout.js?v=72"></script>
 </body>
 </html>
 "@
 [IO.File]::WriteAllText("$proto\politica-de-privacidade.html", $html, $utf8)
 "ok"
+"agora rode tools\otimizar.ps1: grava cabeçalho, rodapé, metadados e dados estruturados nas páginas"

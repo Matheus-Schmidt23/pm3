@@ -99,10 +99,10 @@
           <a class="ft-link" href="membership.html#planos">Conhecer o Membership ${arrow}</a>
           <a class="ft-link" href="cursos.html">Catálogo completo ${arrow}</a>
         </div>
-        <div><h4>PM3</h4><ul><li><a href="faq.html">FAQ</a></li><li><a href="blog.html">Blog</a></li><li><a href="https://pm3.com.br/biblioteca/" target="_blank" rel="noopener">Biblioteca</a></li><li><a href="https://pm3.com.br/glossario/" target="_blank" rel="noopener">Glossário de produto</a></li><li><a href="ferramentas.html">Kit de ferramentas</a></li><li><a href="panorama.html">Panorama 2026-2027</a></li><li><a href="sobre.html">Sobre a PM3</a></li><li><a href="instrutores.html">Instrutores</a></li><li><a href="depoimentos.html">Depoimentos</a></li><li><a href="seja-instrutor.html">Seja instrutor</a></li><li><a href="contato.html">Contato</a></li><li><a href="https://www.inhire.com.br/carreiras/pm3/" target="_blank" rel="noopener">Trabalhe conosco</a></li></ul></div>
-        <div><h4>Formações</h4><ul>${FORMACOES.map(([n,h])=>`<li><a href="${h}">${n}</a></li>`).join('')}</ul></div>
-        <div><h4>Cursos rápidos</h4><ul>${SPRINTS.map(([n,h])=>`<li><a href="${h}">${n.replace(" e habilidades humanas","")}</a></li>`).join('')}</ul></div>
-        <div><h4>Pós Tech</h4><ul><li><a href="pos-tech.html">Conhecer a Pós Tech</a></li><li><a href="pos-digital-product-management.html">Digital Product Management</a></li><li><a href="pos-tech-management.html">Tech Management</a></li><li><a href="pos-ia-para-negocios.html">IA para Negócios</a></li><li><a href="https://alun.com.br/" target="_blank" rel="noopener">Grupo Alun</a></li></ul></div>
+        <div><p class="ft-h">PM3</p><ul><li><a href="faq.html">FAQ</a></li><li><a href="blog.html">Blog</a></li><li><a href="https://pm3.com.br/biblioteca/" target="_blank" rel="noopener">Biblioteca</a></li><li><a href="https://pm3.com.br/glossario/" target="_blank" rel="noopener">Glossário de produto</a></li><li><a href="ferramentas.html">Kit de ferramentas</a></li><li><a href="panorama.html">Panorama 2026-2027</a></li><li><a href="sobre.html">Sobre a PM3</a></li><li><a href="instrutores.html">Instrutores</a></li><li><a href="depoimentos.html">Depoimentos</a></li><li><a href="seja-instrutor.html">Seja instrutor</a></li><li><a href="contato.html">Contato</a></li><li><a href="https://www.inhire.com.br/carreiras/pm3/" target="_blank" rel="noopener">Trabalhe conosco</a></li></ul></div>
+        <div><p class="ft-h">Formações</p><ul>${FORMACOES.map(([n,h])=>`<li><a href="${h}">${n}</a></li>`).join('')}</ul></div>
+        <div><p class="ft-h">Cursos rápidos</p><ul>${SPRINTS.map(([n,h])=>`<li><a href="${h}">${n.replace(" e habilidades humanas","")}</a></li>`).join('')}</ul></div>
+        <div><p class="ft-h">Pós Tech</p><ul><li><a href="pos-tech.html">Conhecer a Pós Tech</a></li><li><a href="pos-digital-product-management.html">Digital Product Management</a></li><li><a href="pos-tech-management.html">Tech Management</a></li><li><a href="pos-ia-para-negocios.html">IA para Negócios</a></li><li><a href="https://alun.com.br/" target="_blank" rel="noopener">Grupo Alun</a></li></ul></div>
       </div>
     </div>
     <div class="wrap"><div class="foot-bottom"><span>© 2027 PM3. Todos os direitos reservados.</span><nav><a href="politica-de-privacidade.html">Política de privacidade</a><a href="termos-de-uso.html">Termos de uso</a><a href="https://www.contatoseguro.com.br/grupoalun" target="_blank" rel="noopener">Canal de ética</a><a href="#" data-consent-open>Preferências de cookies</a></nav><p class="foot-legal" data-nota="Dados da empresa responsável (Grupo Alura), conforme orientação recebida em 30/11/2026.">AOVS Sistemas de Informática S.A. (Grupo Alura) · CNPJ 05.555.382/0001-33 · Rua Vergueiro, nº 3185, cj. 133, Vila Mariana, São Paulo/SP · CEP 04101-300</p></div></div>
@@ -115,8 +115,10 @@
     <div class="row"><button class="btn btn-line" data-c="recusar">Recusar</button><button class="btn btn-primary" data-c="aceitar">Aceitar</button></div>
   </div>`;
 
-  document.body.insertAdjacentHTML('afterbegin', header);
-  document.body.insertAdjacentHTML('beforeend', footer + consent +
+  /* cabeçalho e rodapé já vêm gravados no HTML (tools/otimizar.ps1), para buscadores e LLMs lerem os links sem JavaScript.
+     Este arquivo continua sendo a fonte: mudou aqui, rode o script de novo */
+  if (!document.querySelector('.site-header')) document.body.insertAdjacentHTML('afterbegin', header);
+  document.body.insertAdjacentHTML('beforeend', (document.querySelector('.site-footer') ? '' : footer) + consent +
     '<div class="toast" id="toast"></div>');
 
   /* menu: mega no desktop, gaveta no celular */
