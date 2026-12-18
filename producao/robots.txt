@@ -1,0 +1,7 @@
+# Buscadores e robôs de IA (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended etc.) liberados pela regra geral.
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://pm3.com.br/sitemap-site.xml
+Sitemap: https://pm3.com.br/sitemap_index.xml

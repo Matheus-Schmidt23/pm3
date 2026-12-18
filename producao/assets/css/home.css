@@ -1,0 +1,503 @@
+/* PM3 · Home */
+
+/* ---------- hero ---------- */
+/* hero em cards, no mesmo sistema da Membership e da Pós Tech: texto, foto, número e atalhos */
+/* --livre e --s vêm do layout.js: o grid ocupa a primeira dobra e, se faltar altura, os tamanhos encolhem juntos */
+.h-hero{position:relative;background:#000;color:#fff;padding:12px}
+.h-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr;gap:12px;min-height:calc(var(--livre,0px) - 24px)}
+.h-main{grid-row:1;position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-xl) 0 0 var(--r-xl);background:#0B0713;padding:calc(clamp(28px,4.4vw,64px) * var(--s,1));display:flex;flex-direction:column;justify-content:space-between;gap:max(72px,calc(clamp(80px,6vw,112px) * var(--s,1)))}
+.h-hero .glow{position:absolute;z-index:-1;width:900px;height:900px;left:var(--gx,70%);top:var(--gy,30%);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(176,77,221,.34),rgba(77,43,159,.18) 38%,transparent 66%);pointer-events:none;transition:left .9s cubic-bezier(.2,.7,.2,1),top .9s cubic-bezier(.2,.7,.2,1)}
+.h-main.grain::after{z-index:-1;opacity:.25}
+.h-main .aurora{inset:-30% -25% -40% 35%;opacity:.6}
+.h-main .three{position:absolute;right:-4%;top:-14%;width:min(44%,600px);z-index:-1;opacity:.4;pointer-events:none}
+.h-main .three path{fill:none;stroke:rgba(255,255,255,.6);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.h-hero h1{font-size:calc(clamp(56px,7.2vw,124px) * var(--s,1));line-height:.88;margin-top:calc(18px * var(--s,1))}
+.h-hero h1 .l2{color:var(--gray-fog)}
+.h-hero h1 .em{display:block;font-size:.34em;line-height:1.1;margin-top:.22em;color:#fff;letter-spacing:-.01em;max-width:15em;text-wrap:balance}
+.h-hero .lead{margin:calc(26px * var(--s,1)) 0 0;max-width:41ch;text-wrap:pretty;font-size:max(14px,calc(clamp(15px,1.12vw,18px) * max(var(--s,1),.85)))}
+.h-pic{grid-column:2;grid-row:1;position:relative;overflow:hidden;border-radius:0 var(--r-xl) var(--r-xl) 0;background:#c99be6;min-height:calc(240px * var(--s,1))}
+.h-pic .ph{position:absolute;inset:0;background:50% 30%/cover no-repeat;opacity:0;transition:opacity 1.4s ease;animation:kb 18s ease-in-out infinite alternate;will-change:transform}
+.h-pic .ph:nth-child(3n+2){transform-origin:30% 25%;animation-delay:-6s}
+.h-pic .ph:nth-child(3n+3){transform-origin:70% 35%;animation-delay:-12s}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.16) translate(-2.5%,-1.5%)}}
+.h-pic .ph.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.h-pic .ph{transition:opacity .4s;animation:none}}
+.h-pic .tag{position:absolute;left:18px;bottom:18px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;z-index:1}
+.h-pic .badge{position:absolute;right:0;bottom:0;z-index:1;background:#0B0713;color:#fff;padding:calc(20px * var(--s,1)) calc(26px * var(--s,1)) calc(14px * var(--s,1));border-radius:var(--r-xl) 0 0 0;font-family:var(--display)}
+.h-pic .badge b{display:block;font-weight:800;font-size:calc(clamp(40px,4vw,60px) * var(--s,1));letter-spacing:-.045em;line-height:1}
+.h-pic .badge span{font-size:13.5px;color:var(--gray-fog)}
+.h-routes{margin:0}
+.intent.h-routes > p{padding-left:0;margin-bottom:calc(18px * var(--s,1))}
+/* atalhos dentro do card: 4 colunas, um objetivo por coluna */
+.intent.h-routes ul{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(20px,2.4vw,40px);border-top:0}
+.intent.h-routes li,.intent.h-routes li:first-child{border-left:0;border-top:1px solid rgba(255,255,255,.14)}
+.intent.h-routes a{min-height:0;flex-direction:column;justify-content:center;gap:3px;padding:calc(18px * var(--s,1)) 34px calc(18px * var(--s,1)) 0;justify-content:space-between;gap:calc(14px * var(--s,1))}
+.intent.h-routes a:hover{background:none}
+.intent.h-routes .q{font-size:calc(clamp(17px,1.35vw,22px) * max(var(--s,1),.9))}
+.intent.h-routes .to{font-size:13px}
+.intent.h-routes .to svg{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+.intent.h-routes a:hover .to svg{transform:translate(4px,-50%)}
+
+/* seletor de intenção: a home como roteador */
+.intent{margin-top:0}
+.intent > p{font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gray-fog);margin:0 0 14px;padding-left:22px}
+.intent ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14)}
+.intent li{border-left:1px solid rgba(255,255,255,.14);display:flex}
+.intent li:first-child{border-left:0}
+.intent a{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:calc(28px * var(--s,1));min-height:calc(132px * var(--s,1));padding:calc(22px * var(--s,1)) 16px calc(24px * var(--s,1)) 22px;text-decoration:none;color:#fff;position:relative;transition:background .3s}
+/* todos os boxes com a mesma margem interna; o rótulo acompanha o texto */
+.intent a::before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.intent a:hover::before{transform:scaleX(1)}
+.intent a:hover{background:rgba(255,255,255,.04)}
+.intent .q{font-family:var(--display);font-weight:700;font-size:calc(clamp(19px,1.6vw,23px) * max(var(--s,1),.85));line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.intent .to{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;color:var(--gray-fog)}
+.intent .to svg{width:18px;height:18px;transition:transform .25s;flex:none}
+.intent a:hover .to svg{transform:translateX(4px)}
+.intent a:hover .to{color:#fff}
+
+/* ---------- prêmios ---------- */
+
+/* ---------- vitrine de produtos (bento) ---------- */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto auto;gap:16px}
+.tile{position:relative;overflow:hidden;border-radius:var(--r-xl);padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:300px;text-decoration:none;color:inherit;isolation:isolate;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.tile h3{font-size:clamp(28px,3vw,44px);font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-.03em}
+.tile p{margin:12px 0 0;max-width:36ch;font-size:15.5px}
+.tile .more{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.tile .more svg{width:16px;height:16px;transition:transform .25s}
+.tile:hover .more svg{transform:translateX(4px)}
+.tile .bg{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .bg{transform:scale(1.04)}
+
+.t-member{grid-column:1/3;grid-row:1/3;background:var(--purple-deep);color:#fff;min-height:620px}
+.t-member::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 70% at 100% 0%,rgba(176,77,221,.6),transparent 62%),radial-gradient(80% 60% at 0% 100%,rgba(77,43,159,.95),transparent 70%)}
+.t-member.grain::after{z-index:-1}
+.t-member h3{font-size:clamp(min(40px,11vw),5vw,76px)}
+.t-member p{color:var(--gray-fog);font-size:17px}
+.t-member .price{font-family:var(--display);line-height:1}
+.t-member .price small{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray-fog);margin-bottom:10px}
+.t-member .price b{font-size:clamp(40px,4.4vw,64px);font-weight:800;letter-spacing:-.04em}
+.t-member .price span{display:block;font-family:var(--body);font-size:14px;color:var(--gray-fog);margin-top:8px}
+.t-member .foot{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px}
+.t-member .incl{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+/* miolo do card: o que está incluso + quem dá aula, para não sobrar vazio entre a descrição e o preço */
+.mem-mid{display:flex;flex-direction:column;gap:22px;margin:auto 0}
+.mem-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;max-width:560px}
+.mem-list li{position:relative;padding-left:28px;font-size:15px;line-height:1.4;color:#e9e4f3}
+.mem-list li::before{content:'';position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center/11px no-repeat}
+.mem-list b{color:#fff;font-weight:700}
+.mem-prof{display:flex;align-items:center;gap:14px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:14.5px;color:var(--gray-fog)}
+.mem-prof b{color:#fff}
+.mem-prof .avs{display:flex;flex:none}
+.mem-prof .avs img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 25%;border:2px solid var(--purple-deep);margin-left:-10px;background:#2a1f3b}
+.mem-prof .avs img:first-child{margin-left:0}
+.t-member .three{position:absolute;right:-7%;top:-7%;width:31%;z-index:-1;opacity:.22}
+.t-member .three path{fill:none;stroke:#fff;stroke-width:1.2;vector-effect:non-scaling-stroke}
+
+.t-form{grid-column:3/5;background:#fff;border:1px solid var(--line);flex-direction:row;align-items:stretch;padding:0}
+.t-form .txt{flex:1;padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.t-form .pic{width:42%;background:url('../img/foto-mesa-cafe.jpg?v=4') 50% 40%/cover;border-radius:0 var(--r-xl) var(--r-xl) 0;position:relative}
+.t-form .pic .ic{--c:#fff;left:0;top:0}
+.t-form p{color:#4a4458}
+.t-form .more{color:var(--purple-royal)}
+.t-form .list{display:flex;flex-wrap:wrap;gap:6px}
+
+.t-sprint{grid-column:3/4;background:var(--paper);border:1px solid var(--line)}
+.t-sprint .n{font-family:var(--display);font-weight:800;font-size:clamp(56px,5.6vw,84px);letter-spacing:-.05em;line-height:.9;color:var(--purple-deep)}
+.t-sprint .n-lbl{color:var(--purple-deep);margin:4px 0 14px}
+.t-sprint .more{color:var(--purple-royal)}
+.t-sprint p{color:#4a4458}
+
+.t-pos{grid-column:4/5;background:#000;color:#fff}
+.t-pos .bg{background-image:url('../tex/tex-fitas-vidro.jpg');opacity:.75}
+.t-pos p{color:#ddd8e8}
+.t-pos .seal{display:inline-flex;gap:10px;align-items:center;font-family:var(--display);font-weight:700;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);padding:8px 12px;border-radius:var(--r-pill);align-self:flex-start}
+
+.t-b2b{grid-column:1/5;background:#000;color:#fff;flex-direction:row;align-items:center;min-height:240px}
+.t-b2b .bg{background-image:linear-gradient(90deg,#000 44%,rgba(0,0,0,0) 66%),url('../img/foto-equipe.jpg?v=4');background-size:auto 100%,58% auto;background-repeat:no-repeat;background-position:0 0,right 30%}
+.t-b2b .txt{max-width:560px}
+.t-b2b p{color:var(--gray-fog)}
+.t-b2b .num{margin-left:clamp(24px,4vw,64px);margin-right:auto;padding-left:clamp(24px,3vw,40px);border-left:1px solid rgba(255,255,255,.16);font-family:var(--display)}
+.t-b2b .num b{display:block;font-size:clamp(48px,5vw,80px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.t-b2b .num span{color:var(--gray-fog);font-size:14px}
+
+
+/* ---------- depoimentos ---------- */
+.quotes{display:grid;grid-template-columns:1fr 1fr 0.8fr;gap:16px}
+.qcard{border-radius:var(--r-xl);background:#110c1c;border:1px solid rgba(255,255,255,.08);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.qcard .qm{font-family:var(--serif);font-style:italic;color:var(--yellow);font-size:64px;line-height:.5}
+.qcard p{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(19px,1.7vw,23px);line-height:1.4;color:#fff;margin:14px 0 0}
+.qcard .who{display:flex;align-items:center;gap:14px}
+.qcard .who i{width:44px;height:44px;border-radius:50%;background:var(--grad-lilac);display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--display);font-weight:800;color:#000;font-size:14px}
+.qcard .who b{display:block;font-family:var(--display);color:#fff;font-size:15px}
+.qcard .who span{font-size:13px;color:var(--gray-fog)}
+.qslot{border-radius:var(--r-xl);border:1.5px dashed rgba(255,255,255,.22);padding:28px;display:flex;flex-direction:column;justify-content:center;gap:10px;color:var(--gray-fog);font-size:14.5px}
+.qslot b{font-family:var(--display);color:#fff;font-size:17px}
+
+/* ---------- comunidade e eventos ---------- */
+.ev-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
+.ev{position:relative;overflow:hidden;border-radius:var(--r-card);min-height:280px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;color:#fff;text-decoration:none;isolation:isolate}
+.ev .bg{position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ev::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,7,19,.35) 0%,rgba(11,7,19,0) 22%,rgba(11,7,19,.25) 42%,rgba(11,7,19,.82) 68%,rgba(11,7,19,.96) 100%)}
+.ev:hover .bg{transform:scale(1.05)}
+.ev .tag{align-self:flex-start;margin-bottom:auto}
+.ev h3{font-size:clamp(22px,2.2vw,30px);font-weight:800;text-transform:uppercase;line-height:1;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+.ev p{color:#f1eef7;font-size:15px;text-shadow:0 1px 10px rgba(0,0,0,.55);margin:0;max-width:40ch;text-wrap:balance}
+.ev.big{grid-row:1/3;min-height:576px}
+.ev.big h3{font-size:clamp(30px,3.4vw,48px)}
+.ev .ext{position:absolute;top:22px;right:22px;width:38px;height:38px;border-radius:50%;background:rgba(11,7,19,.38);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;transition:background .25s}
+.ev:hover .ext{background:var(--yellow);color:#000}
+.ev .ext svg{width:14px;height:14px}
+.ev.data{background:var(--grad-blaze)}
+.ev.data::after{background:none}
+.ev.data .n{font-family:var(--display);font-weight:800;font-size:clamp(52px,5vw,76px);letter-spacing:-.04em;line-height:.9;margin-bottom:auto}
+.ev.data p{color:#fff}
+
+/* ---------- conteúdo ---------- */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.6vw,36px)}
+.post{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:16px}
+.post .im{aspect-ratio:16/10;border-radius:var(--r-card);overflow:hidden;background:#000}
+.post .im div{width:100%;height:100%;background-size:cover;background-position:center;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.post:hover .im div{transform:scale(1.05)}
+.post .meta{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--muted)}
+.post h3{font-size:clamp(20px,1.8vw,24px);font-weight:700;line-height:1.15;transition:color .2s}
+.post:hover h3{color:var(--purple-royal)}
+.post p{color:#4a4458;font-size:15px;margin:0}
+.free{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:#fff}
+.free a{padding:22px 24px;text-decoration:none;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:4px;transition:background .25s}
+.free a:first-child{border-left:0}
+.free a:hover{background:var(--paper)}
+.free b{font-family:var(--display);font-size:17px}
+.free span{font-size:13.5px;color:var(--muted)}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1080px){
+  .intent ul{grid-template-columns:repeat(3,1fr)}
+  .intent li:nth-child(4){border-left:0}
+  .intent li:nth-child(n+4){border-top:1px solid rgba(255,255,255,.14)}
+
+  .bento{grid-template-columns:1fr 1fr}
+  .t-member{grid-column:1/3;grid-row:auto;min-height:520px}
+  .t-form{grid-column:1/3}
+  .t-sprint{grid-column:1/2}
+  .t-pos{grid-column:2/3}
+  .t-b2b{grid-column:1/3}
+  .quotes{grid-template-columns:1fr 1fr}
+  .qslot{grid-column:1/3}
+  .ev-grid{grid-template-columns:1fr 1fr}
+  .ev.big{grid-row:auto;grid-column:1/3;min-height:380px}
+}
+@media (max-width:860px){
+  .h-grid{grid-template-columns:1fr;grid-template-rows:none;min-height:0}
+  .h-main,.h-pic{grid-column:auto;grid-row:auto}
+  .intent.h-routes ul{grid-template-columns:1fr}
+  .h-main{border-radius:var(--r-xl) var(--r-xl) 0 0}
+  .h-pic{border-radius:0 0 var(--r-xl) var(--r-xl)}
+  .h-pic{aspect-ratio:4/5}
+  .h-pic .ph{background-position:50% 30%}
+
+  .posts{grid-template-columns:1fr}
+  .post{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:start}
+  .post .im{aspect-ratio:1/1}
+  .free{grid-template-columns:1fr 1fr}
+  .free a:nth-child(3){border-left:0}
+  .free a:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:600px){
+  .h-hero h1{font-size:58px}
+  .h-pic{aspect-ratio:4/5}
+  .intent ul{grid-template-columns:1fr}
+  .intent li{border-left:0;border-top:1px solid rgba(255,255,255,.14)}
+  .intent li:first-child{border-top:0}
+  .intent a{min-height:0;padding:20px 0;flex-direction:row;align-items:center}
+  .intent > p{padding-left:0}
+  .intent .to span{display:none}
+  .bento{grid-template-columns:1fr}
+  .t-member,.t-form,.t-sprint,.t-pos,.t-b2b{grid-column:auto}
+  .t-member{min-height:0}
+  .t-form{flex-direction:column}
+  .t-form .pic{width:100%;height:180px;border-radius:0 0 var(--r-xl) var(--r-xl);order:2}
+  .t-b2b{flex-direction:column;align-items:flex-start}
+  .t-b2b .bg{background-image:linear-gradient(180deg,rgba(0,0,0,.6),#000 70%),url('../img/foto-equipe.jpg?v=4')}
+  .t-b2b .num{margin-left:0;text-align:left}
+  .quotes{grid-template-columns:1fr}
+  .qslot{grid-column:auto}
+  .ev-grid{grid-template-columns:1fr}
+  .ev.big{grid-column:auto}
+  .post{grid-template-columns:96px 1fr}
+  .post p{display:none}
+  .free{grid-template-columns:1fr}
+  .free a{border-left:0;border-top:1px solid var(--line)}
+  .free a:first-child{border-top:0}
+}
+
+/* fotos reais nos depoimentos */
+.qcard .who img.av{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:center 25%;flex:none;background:#2a1f3b}
+
+/* ---------- faixa de reconhecimentos ---------- */
+.awards{position:relative;isolation:isolate;overflow:hidden;background:var(--grad-blaze);color:#fff}
+.awards::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 140% at 100% 50%,rgba(176,77,221,.55),transparent 60%)}
+.awards.grain::after{z-index:-1;opacity:.18}
+.awards .wrap{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px 40px;padding-top:22px;padding-bottom:22px}
+.aw-lbl{display:flex;align-items:center;gap:12px;margin:0;font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.aw-ico{width:34px;height:34px;color:var(--yellow);flex:none}
+.aw-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.aw-list li{display:flex;align-items:center;gap:14px;min-width:0;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.18);border-radius:var(--r-card);padding:12px 18px 12px 14px;backdrop-filter:blur(6px)}
+.aw-laurel{width:46px;height:38px;color:var(--yellow);flex:none}
+.aw-list li{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s,border-color .35s,box-shadow .35s}
+.aw-list li::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-120%)}
+.aw-laurel{transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .35s}
+@media (hover:hover) and (pointer:fine){
+  .aw-list li:hover{transform:translateY(-4px);background:rgba(0,0,0,.32);border-color:rgba(255,177,42,.55);box-shadow:0 14px 30px -12px rgba(20,8,40,.55)}
+  .aw-list li:hover::after{transform:translateX(120%);transition:transform .9s ease}
+  .aw-list li:hover .aw-laurel{transform:scale(1.12) rotate(-6deg);filter:drop-shadow(0 0 8px rgba(255,177,42,.75))}
+}
+@media (prefers-reduced-motion:reduce){.aw-list li,.aw-laurel{transition:none}.aw-list li::after{display:none}}
+.aw-list b{display:block;font-family:var(--display);font-weight:800;font-size:15.5px;line-height:1.15}
+.aw-list span{display:block;font-size:12.5px;color:rgba(255,255,255,.78);margin-top:2px}
+@media (max-width:1080px){.awards .wrap{grid-template-columns:1fr}}
+@media (max-width:760px){.aw-list{grid-template-columns:1fr}}
+
+
+
+@media (max-width:600px){ .mem-list{grid-template-columns:1fr} .mem-prof{align-items:flex-start;flex-direction:column;gap:10px} }
+
+/* hero: o 3 "energizado" (mesmo efeito da Membership): um traço de luz amarela percorre o contorno.
+   Roda sempre, devagar; com o mouse em cima do card, acelera e o 3 acompanha o cursor */
+.h-main .three{transform:translate(calc(var(--px,0) * -26px),calc(var(--py,0) * -18px));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.h-main .three .trace{stroke:var(--yellow);stroke-width:.24;vector-effect:none;stroke-linecap:round;stroke-dasharray:.07 .93;stroke-dashoffset:0;opacity:.85;filter:drop-shadow(0 0 6px rgba(255,177,42,.9));animation:fx-trace 6s linear infinite}
+.h-main.on .three .trace{opacity:1;animation-duration:3.2s}
+@keyframes fx-trace{to{stroke-dashoffset:-1}}
+@media (prefers-reduced-motion:reduce){ .h-main .three .trace{display:none} }
+/* Ken Burns consistente: cada foto entra sempre em escala 1 e aproxima devagar só enquanto está visível
+   (ao sair, mantém o zoom durante o fade e volta a 1 já invisível) */
+.h-pic .ph{animation:none;transform:scale(1);transform-origin:50% 30%;transition:opacity 1.4s ease,transform 0s linear 1.4s}
+.h-pic .ph.on{transform:scale(1.06);transition:opacity 1.4s ease,transform 6s linear}
+@media (prefers-reduced-motion:reduce){ .h-pic .ph,.h-pic .ph.on{transform:none;transition:opacity .4s} }
+/* foto do hero: troca inicial sem animação e etiqueta com o nome de quem aparece */
+.h-pic.sem-anim .ph{transition:none!important}
+.h-pic .tag{display:inline-flex;align-items:center;gap:8px;transition:opacity .45s ease}
+.h-pic .tag.troca{opacity:0}
+.h-pic .tag b{font-weight:800}
+.h-pic .tag span{font-weight:500;opacity:.72}
+.h-pic .tag span::before{content:'·';margin-right:8px;opacity:.8}
+@media (max-width:760px){ .h-pic .tag{top:16px;bottom:auto;left:16px;max-width:calc(100% - 32px)} }
+/* hero: fotos espelhadas para as pessoas olharem para dentro da página (para o texto) */
+.h-pic .ph,.h-pic .ph:nth-child(n){transform:scale(-1,1);transform-origin:50% 30%}
+.h-pic .ph.on{transform:scale(-1.06,1.06)}
+@media (prefers-reduced-motion:reduce){ .h-pic .ph,.h-pic .ph.on{transform:scale(-1,1)} }
+/* legenda em duas linhas: nome e, embaixo, "Instrutor(a) · Empresa" (não passa por baixo do selo de +60 mil) */
+.h-pic .tag{flex-direction:column;align-items:flex-start;gap:3px;padding:10px 14px 11px;border-radius:14px;max-width:calc(100% - 250px);text-transform:none;letter-spacing:0}
+.h-pic .tag b{font-size:14px;letter-spacing:.01em}
+.h-pic .tag span{font-size:12.5px;opacity:.8}
+.h-pic .tag span::before{content:none}
+@media (max-width:760px){ .h-pic .tag{max-width:calc(100% - 32px)} }
+/* legenda do hero: nome + "Instrutor(a) PM3" e, ao lado, o logo da empresa num selo branco */
+.h-pic .tag{flex-direction:row;align-items:center;gap:12px;padding:8px 8px 8px 14px}
+.h-pic .tag .tg-t{display:flex;flex-direction:column;gap:2px}
+.h-pic .tag .tg-t span{font-size:12.5px;opacity:.8;font-weight:500}
+.h-pic .tag .tg-co{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;padding:0 12px;height:38px;min-width:64px;opacity:1}
+.h-pic .tag .tg-co::before{content:none}
+.h-pic .tag .tg-co img{display:block;width:auto;max-width:110px}
+/* hero mais calmo: troca a cada 8 s (home.js), transição de 2,2 s e zoom lento ao longo da foto */
+.h-pic .ph{transition:opacity 2.2s ease,transform 0s linear 2.2s}
+.h-pic .ph.on{transition:opacity 2.2s ease,transform 10s linear}
+.h-pic .tag{transition:opacity .7s ease}
+/* Ken Burns mais intenso: zoom de 1 a 1,16 com leve deslocamento ao longo dos 6,5 s de cada foto */
+.h-pic .ph.on{transform:scale(-1.16,1.16) translate(2%,-1.5%);transition:opacity 2.2s ease,transform 8.5s linear}
+@media (prefers-reduced-motion:reduce){ .h-pic .ph.on{transform:scale(-1,1);transition:opacity .4s} }
+/* primeira foto: entra já visível e sem zoom (sem-anim); ao soltar, faz o mesmo Ken Burns das outras */
+.h-pic.sem-anim .ph.on{transform:scale(-1,1)!important}
+.h-pic .ph.on{transition:opacity 2.2s ease,transform 8.5s linear}
+
+/* ---------- "Escolha o seu formato" com mais impacto ---------- */
+/* palco escuro com luzes que se movem devagar */
+.bento-sec{position:relative;overflow:hidden;isolation:isolate}
+.bs-glow{position:absolute;inset:0;z-index:-1;pointer-events:none;filter:blur(70px);opacity:.75}
+.bs-glow i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:bs-move 26s ease-in-out infinite alternate}
+.bs-glow i:nth-child(1){width:46%;height:60%;left:-8%;top:18%;background:radial-gradient(circle,rgba(102,69,177,.75),transparent 65%)}
+.bs-glow i:nth-child(2){width:40%;height:55%;right:-6%;top:-8%;background:radial-gradient(circle,rgba(176,77,221,.55),transparent 65%);animation-duration:32s;animation-delay:-8s}
+.bs-glow i:nth-child(3){width:36%;height:45%;left:38%;bottom:-14%;background:radial-gradient(circle,rgba(255,177,42,.22),transparent 65%);animation-duration:38s;animation-delay:-16s}
+@keyframes bs-move{0%{transform:translate(0,0) scale(1)}50%{transform:translate(8%,-6%) scale(1.15)}100%{transform:translate(-6%,5%) scale(.95)}}
+.bento-sec .bento{gap:18px;perspective:1400px}
+
+/* cartões: inclinação 3D, brilho que segue o cursor e borda luminosa (variáveis --mx/--my/--rx/--ry vêm do home.js) */
+.bento .tile{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,opacity .8s,translate .9s cubic-bezier(.2,.7,.2,1),scale .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.bento .tile:hover{--ty:-6px;box-shadow:0 40px 80px -36px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06)}
+.bento .tile.tilting{transition:transform .12s linear,box-shadow .5s}
+.tl-spot{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.16),transparent 45%)}
+.tl-ring{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;padding:1.5px;opacity:0;transition:opacity .4s;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,177,42,.95),rgba(176,77,221,.6) 35%,transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.bento .tile:hover .tl-spot,.bento .tile:hover .tl-ring{opacity:1}
+.t-form .tl-spot,.t-sprint .tl-spot{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(102,69,177,.12),transparent 45%)}
+
+/* entrada: sobe e cresce em cascata */
+.bento .tile.reveal{opacity:0;translate:0 40px;scale:.96}
+.bento .tile.reveal.in{opacity:1;translate:0 0;scale:1}
+.bento .tile.reveal[data-d="1"]{transition-delay:0s,0s,.12s,.12s,.12s}
+.bento .tile.reveal[data-d="2"]{transition-delay:0s,0s,.24s,.24s,.24s}
+.bento .tile.reveal[data-d="3"]{transition-delay:0s,0s,.36s,.36s,.36s}
+.bento .t-b2b.reveal{transition-delay:0s,0s,.48s,.48s,.48s}
+
+/* Membership: luz própria, "3" girando devagar e brilho que passa no preço */
+.t-member{box-shadow:0 30px 90px -40px rgba(176,77,221,.8)}
+.mem-aurora{position:absolute;inset:-20%;z-index:-1;pointer-events:none;filter:blur(50px)}
+.mem-aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:bs-move 18s ease-in-out infinite alternate}
+.mem-aurora i:nth-child(1){width:60%;height:55%;right:0;top:5%;background:radial-gradient(circle,rgba(208,84,180,.55),transparent 65%)}
+.mem-aurora i:nth-child(2){width:55%;height:50%;left:5%;bottom:5%;background:radial-gradient(circle,rgba(122,79,224,.6),transparent 65%);animation-duration:24s;animation-delay:-6s}
+.t-member .three{width:38%;right:-9%;top:-9%;opacity:.28;animation:bs-spin 60s linear infinite}
+@keyframes bs-spin{to{transform:rotate(360deg)}}
+.t-member .price b{background:linear-gradient(100deg,#fff 0%,#fff 40%,#ffd88a 50%,#fff 60%,#fff 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:bs-shine 5.5s ease-in-out infinite}
+@keyframes bs-shine{0%,55%{background-position:100% 0}100%{background-position:-60% 0}}
+.t-member .btn-light{box-shadow:0 10px 30px -10px rgba(255,255,255,.5)}
+
+/* cartões claros ganham contraste no palco escuro */
+.bento-sec .t-form{border-color:transparent}
+.bento-sec .t-sprint{background:linear-gradient(160deg,#fff,#efe8ff);border-color:transparent}
+.bento-sec .t-sprint .n{font-size:clamp(72px,7vw,112px);background:linear-gradient(135deg,var(--purple-royal),#c04fa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Pós Tech: textura que se move devagar */
+.t-pos .bg{animation:bs-pan 22s ease-in-out infinite alternate;background-size:140% auto}
+@keyframes bs-pan{from{background-position:0% 30%}to{background-position:100% 70%}}
+.t-pos{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+
+/* Empresas: número em destaque com brilho */
+.t-b2b{box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.t-b2b .num b{background:linear-gradient(135deg,#fff,#dacbf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+@media (hover:none){ .tl-spot,.tl-ring{display:none} }
+@media (prefers-reduced-motion:reduce){
+  .bs-glow i,.mem-aurora i,.t-member .three,.t-member .price b,.t-pos .bg{animation:none}
+  .bento .tile{transform:none!important}
+  .bento .tile.reveal{translate:none;scale:none}
+}
+.bento-sec .t-form h3,.bento-sec .t-sprint h3{color:var(--ink)} .bento-sec .t-sprint .n-lbl{color:var(--purple-deep)} .bento-sec .t-form .kicker{color:var(--purple-royal)}
+/* luzes do "Escolha o seu formato" somem antes das bordas (sem corte reto ao trocar de seção) */
+.bs-glow{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 72%,transparent 100%)}
+.bs-glow i:nth-child(3){bottom:auto;top:52%}
+/* números da home em fundo preto, com os valores em roxo claro (a página toda é escura) */
+.stats{background:#000;border-bottom-color:rgba(255,255,255,.08)}
+.stats .stat{border-left-color:rgba(255,255,255,.1)}
+.stats .stat .n{color:#a98bff}
+.stats .stat p{color:rgba(255,255,255,.62)}
+.stats .cross{color:rgba(255,255,255,.25)}
+/* números: sem as cruzes e com mais respiro abaixo do hero */
+.stats .cross{display:none}
+.stats{padding:clamp(28px,3.5vw,56px) 0 clamp(16px,2vw,28px)}
+.stats .stat{border-left-color:rgba(255,255,255,.08)}
+/* legenda do hero: nome sempre em uma linha; o selo do logo encolhe para caber */
+.h-pic .tag{max-width:calc(100% - 236px)}
+@media (max-width:760px){ .h-pic .tag{max-width:calc(100% - 32px)} }
+.h-pic .tag .tg-t b{white-space:nowrap}
+.h-pic .tag .tg-co{min-width:0;padding:0 10px;height:34px}
+.h-pic .tag .tg-co img{max-width:84px;max-height:22px}
+.stats{padding:clamp(16px,2vw,28px) 0}.stats .stat{padding-top:44px;padding-bottom:44px}
+/* prêmios sem rótulo: a lista ocupa a largura toda, um pouco maior */
+.awards .wrap{grid-template-columns:1fr}
+.aw-list li{padding:16px 22px 16px 18px;gap:16px}
+.aw-laurel{width:56px;height:46px}
+.aw-list b{font-size:18px}
+.aw-list span{font-size:13.5px}
+/* hero com as fotos reais dos instrutores (as mesmas do slider): sem espelhar, recorte no rosto, zoom suave */
+.h-pic{background:#1a1028}
+.h-pic .ph,.h-pic .ph:nth-child(n){background-position:50% 22%;transform:scale(1);transform-origin:50% 30%}
+.h-pic .ph.on{transform:scale(1.1)}
+.h-pic.sem-anim .ph.on{transform:scale(1)!important}
+.h-pic::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.h-pic .tag,.h-pic .badge{z-index:2}
+@media (prefers-reduced-motion:reduce){ .h-pic .ph,.h-pic .ph.on{transform:none} }
+
+/* card do Top 5 leva ao Panorama */
+.aw-list li a{display:block;min-width:0;color:inherit;text-decoration:none}
+/* revisão mobile: título do hero cabe em 320px */
+@media (max-width:600px){ .h-hero h1{font-size:clamp(34px,calc(13.6vw - 6px),58px)} }
+
+/* ---------- objetivos como pilares (pedido do Yuri: a seta entre colunas sugeria uma sequência) ----------
+   desktop: quatro colunas verticais com fio à esquerda, ícone no topo e seta diagonal no canto ("ir para"), sem fluxo da esquerda para a direita */
+.intent.pilares .pi{width:26px;height:26px;color:var(--yellow);flex:none}
+@media (min-width:861px){
+  .intent.h-routes.pilares ul{column-gap:clamp(12px,1.4vw,24px)}
+  .intent.h-routes.pilares li,.intent.h-routes.pilares li:first-child{border-top:0;border-left:1px solid rgba(255,255,255,.18)}
+  .intent.h-routes.pilares a{justify-content:flex-start;gap:calc(12px * var(--s,1));padding:calc(4px * var(--s,1)) 34px calc(6px * var(--s,1)) clamp(14px,1.2vw,20px)}
+  .intent.h-routes.pilares a::before{left:-1px;right:auto;top:0;bottom:0;width:2px;height:auto;transform:scaleY(0);transform-origin:top}
+  .intent.h-routes.pilares a:hover::before{transform:scaleY(1)}
+  .intent.h-routes.pilares .q{flex:1}
+  .intent.h-routes.pilares .to svg{top:calc(6px * var(--s,1));right:4px;transform:none;width:16px;height:16px}
+  .intent.h-routes.pilares a:hover .to svg{transform:translate(2px,-2px)}
+}
+@media (max-width:860px){
+  .intent.pilares a{flex-direction:row;align-items:center;gap:16px}
+  .intent.pilares .q{flex:1}
+}
+
+/* ---------- quem ensina: faixa de prova e link para todos os instrutores ---------- */
+#instrutores .in-proof{list-style:none;margin:0 0 clamp(28px,3vw,44px);padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14)}
+#instrutores .in-proof li{display:flex;align-items:baseline;gap:14px;padding:clamp(18px,2vw,26px) clamp(16px,2vw,28px);border-left:1px solid rgba(255,255,255,.14)}
+#instrutores .in-proof li:first-child{border-left:0;padding-left:0}
+#instrutores .in-proof b{font-family:var(--display);font-weight:800;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.03em;line-height:1;color:var(--yellow);white-space:nowrap}
+#instrutores .in-proof span{font-size:14.5px;line-height:1.4;color:var(--gray-fog)}
+#instrutores .prof-nav{justify-content:space-between}
+#instrutores .in-all{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:15px;color:#fff;text-decoration:none}
+#instrutores .in-all svg{width:16px;height:16px;transition:transform .25s}
+#instrutores .in-all:hover{color:var(--yellow)}
+#instrutores .in-all:hover svg{transform:translateX(4px)}
+@media (max-width:860px){
+  #instrutores .in-proof{grid-template-columns:1fr}
+  #instrutores .in-proof li{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.14)}
+  #instrutores .in-proof li:first-child{border-top:0}
+}
+
+/* ---------- "Escolha o seu formato" todo no escuro (pedido do Yuri) ----------
+   os cartões brancos pareciam outra marca e apagavam a Pós Tech. Agora: Membership roxo (principal),
+   Formações e Cursos rápidos em superfície escura neutra, Pós Tech com o neon da própria pós (produto à parte). */
+.bento-sec .t-form,.bento-sec .t-sprint{background:#120c1f;border:1px solid rgba(255,255,255,.09);color:#fff}
+.bento-sec .t-sprint{background:linear-gradient(160deg,#1b1230 0%,#100a1c 100%)}
+.bento-sec .t-form h3,.bento-sec .t-sprint h3,.bento-sec .t-sprint .n-lbl{color:#fff}
+.bento-sec .t-form .kicker{color:var(--gray-fog)}
+.bento-sec .t-form p,.bento-sec .t-sprint p{color:var(--gray-fog)}
+.bento-sec .t-form .more,.bento-sec .t-sprint .more{color:#fff}
+.bento-sec .t-form .tag-fog{background:rgba(255,255,255,.08);color:#e9e5f0;border:1px solid rgba(255,255,255,.12)}
+.bento-sec .t-sprint .n{background:linear-gradient(135deg,var(--lilac-a),var(--lilac-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-form .tl-spot,.t-sprint .tl-spot{background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(176,77,221,.22),transparent 45%)}
+.bento-sec .t-form:hover .more,.bento-sec .t-sprint:hover .more{color:var(--yellow)}
+/* Pós Tech com brilho próprio */
+.t-pos{background:#0a0612;box-shadow:0 0 0 1px rgba(255,79,139,.35),0 30px 80px -40px rgba(255,45,111,.7)}
+.t-pos .bg{background-image:linear-gradient(180deg,rgba(10,6,18,.15) 0%,rgba(10,6,18,.55) 55%,rgba(10,6,18,.92) 100%),url('../img/pos-hero-neon.jpg');background-size:cover,auto 135%;background-position:center,78% 50%;opacity:1;animation:none}
+.t-pos h3{font-size:clamp(32px,3.4vw,50px)}
+.t-pos p{color:#f1e9f5}
+.t-pos .seal{background:rgba(255,45,111,.18);border-color:rgba(255,79,139,.6)}
+.t-pos .more{color:#fff}
+.t-pos:hover .more{color:#ff8fb6}
+
+/* título do hero em 3 linhas ("Sua carreira é / o seu produto / mais importante."): a fonte se ajusta à largura
+   da coluna (cqi) para a linha mais longa nunca quebrar; texto de apoio balanceado, sem viúva */
+.h-copy{container-type:inline-size}
+.h-hero h1{font-size:min(calc(clamp(56px,7.2vw,124px) * var(--s,1)),10.6cqi)}
+.h-hero .lead{text-wrap:balance}
+
+/* pilares harmônicos: todo título em 2 linhas e todo rótulo em 1 linha; a fonte acompanha a largura da coluna (cqi) */
+@media (min-width:861px){
+  .intent.h-routes.pilares li{container-type:inline-size}
+  .intent.h-routes.pilares a{padding-right:12px}
+  .intent.h-routes.pilares .q{white-space:nowrap;font-size:min(calc(clamp(17px,1.35vw,22px) * max(var(--s,1),.9)),7.6cqi);text-wrap:nowrap}
+  .intent.h-routes.pilares .to span{white-space:nowrap;font-size:min(13px,5.4cqi)}
+}
+/* área estreita para 4 colunas (ex.: telas de 1024 a ~1500px): pilares em 2x2, com fonte cheia */
+@media (min-width:861px){
+  .intent.h-routes.pilares{container:pil / inline-size}
+  .intent.h-routes.pilares .q{font-size:min(calc(clamp(17px,1.35vw,22px) * max(var(--s,1),.9)),7.3cqi)}
+  @container pil (max-width:959px){
+    .intent.h-routes.pilares ul{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+  }
+}
+
+/* pilares sempre numa linha só (pedido do Matheus): card da foto um pouco mais estreito para dar largura ao texto */
+@media (min-width:861px){
+  .h-grid{grid-template-columns:minmax(0,2.6fr) minmax(0,1fr)}
+  .intent.h-routes.pilares a{padding-left:clamp(12px,1vw,18px);padding-right:8px}
+  .intent.h-routes.pilares .q{font-size:min(calc(clamp(17px,1.35vw,22px) * max(var(--s,1),.9)),9.4cqi)}
+  @container pil (max-width:959px){ .intent.h-routes.pilares ul{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @container pil (max-width:680px){ .intent.h-routes.pilares ul{grid-template-columns:repeat(2,minmax(0,1fr))} }
+}
+@media (min-width:861px){ .intent.h-routes.pilares .to span{font-size:min(13px,6.7cqi)} }
+/* card da foto mais estreito: a legenda (nome, cargo, logo) sobe para o topo e não disputa espaço com o selo +70 mil */
+@media (min-width:861px){ .h-pic .tag{top:18px;bottom:auto;max-width:calc(100% - 36px)} }

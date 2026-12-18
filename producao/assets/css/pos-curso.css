@@ -1,0 +1,344 @@
+/* PM3 · página de uma Pós Tech (FIAP + Alura + PM3), no padrão escuro da pos-tech.html:
+   preto, roxo profundo, lilás (--blaze-b) e amarelo da PM3, rosa #ED145B da FIAP nos acentos. */
+:root{--fiap:#ED145B;--fiap-soft:#ff6f9a}
+body.pos-page{background:#000}
+
+/* ---------- hero: cartão arredondado com a capa do curso ---------- */
+.pc-hero{background:#000;color:#fff;padding:12px}
+.pc-card{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-xl);background:#0B0713;min-height:min(calc(100svh - var(--nav-h) - 24px),760px);display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(28px,4.4vw,64px)}
+.pc-card .cover{position:absolute;inset:0;z-index:-3;background-size:cover;background-position:center;transform:scale(1.04);filter:brightness(var(--cover-b,2.2)) saturate(1.25)}
+/* as capas da FIAP são muito escuras (Tech Management e DPM têm brilho médio ~5%); --cover-b clareia cada uma na página */
+.pc-card::before{content:'';position:absolute;inset:0;z-index:-2;background:
+  linear-gradient(90deg,rgba(5,3,10,.82) 0%,rgba(5,3,10,.55) 40%,rgba(5,3,10,.12) 70%,rgba(5,3,10,0) 100%),
+  linear-gradient(0deg,rgba(5,3,10,.7) 0%,transparent 38%)}
+.pc-card.grain::after{z-index:-1;opacity:.18}
+.pc-card .crumbs{margin-bottom:26px}
+.pc-lock{display:flex;align-items:center;gap:14px;margin:0 0 22px;font-family:var(--display);font-weight:500;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#fff}
+.pc-lock i{width:1px;height:22px;background:rgba(255,255,255,.4)}
+.pc-lock img{height:22px;width:auto;display:block}
+.tag-fiap{background:var(--fiap);color:#fff}
+.pc-card h1{font-size:clamp(46px,5.6vw,88px);margin:0 0 18px;line-height:.95}
+.pc-card h1 .l2{color:var(--blaze-b)}
+.pc-card h1 .em{display:block;font-family:var(--display);font-style:normal;font-weight:700;font-size:clamp(12px,1vw,14px);letter-spacing:.2em;text-transform:uppercase;line-height:1.5;color:var(--fiap);margin-top:1.3em}
+.pc-card .lead{margin:0;max-width:52ch;color:rgba(255,255,255,.85)}
+.pc-card .facts{margin-top:32px}
+.hero-ctas{margin-top:26px}
+.hero-ctas .hint{color:rgba(255,255,255,.6)}
+
+/* caixa de matrícula: a venda é na FIAP, aqui só o valor e o caminho */
+.pc-buy{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-card);padding:clamp(22px,2.4vw,30px);background:rgba(10,6,20,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.pc-buy::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 60% at 100% 0%,rgba(237,20,91,.22),transparent 60%),radial-gradient(80% 60% at 0% 100%,rgba(102,69,177,.35),transparent 60%)}
+.pc-buy .k{font-family:var(--display);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fiap-soft);margin:0 0 14px}
+.pc-buy .val{font-family:var(--display);line-height:1;color:#fff}
+.pc-buy .val .x{font-weight:700;font-size:18px;color:rgba(255,255,255,.55);margin-right:6px}
+.pc-buy .val b{font-weight:800;font-size:clamp(44px,4.2vw,60px);letter-spacing:-.045em}
+.pc-buy .val sup{font-size:.4em;vertical-align:top;position:relative;top:.35em;margin-right:4px;letter-spacing:0}
+.pc-buy .sub{font-size:14px;color:rgba(255,255,255,.65);margin:8px 0 18px}
+.pc-buy .btn{width:100%;justify-content:center}
+.btn-fiap{background:var(--fiap);color:#fff}
+.btn-fiap:hover{background:#ff3d7a;transform:translateY(-2px);box-shadow:0 10px 24px rgba(237,20,91,.35)}
+.pc-buy ul{list-style:none;margin:18px 0 0;padding:0;font-size:14px;color:rgba(255,255,255,.85)}
+.pc-buy li{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.pc-buy li svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--yellow)}
+.pc-buy .alumni{display:flex;gap:12px;align-items:center;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-decoration:none;color:#fff;transition:border-color .2s,background .2s}
+.pc-buy .alumni:hover{border-color:var(--fiap);background:rgba(237,20,91,.12)}
+.pc-buy .alumni .sym{width:38px;height:38px;border-radius:11px;background:var(--fiap);flex:none;display:flex;align-items:center;justify-content:center}
+.pc-buy .alumni .sym svg{width:19px;height:19px;color:#fff}
+.pc-buy .alumni b{font-family:var(--display);font-size:14px;display:block}
+.pc-buy .alumni span{font-size:12.5px;color:rgba(255,255,255,.65)}
+.pc-buy .alumni > svg{width:16px;height:16px;margin-left:auto;flex:none;color:var(--fiap-soft)}
+.pc-buy .where{margin:14px 0 0;font-size:12.5px;color:rgba(255,255,255,.5);display:flex;gap:8px;align-items:center}
+.pc-buy .where img{height:11px;width:auto;filter:brightness(0) invert(1);opacity:.7}
+
+/* ---------- subnavegação escura ---------- */
+.subnav.dark{background:rgba(5,4,10,.88);border-bottom-color:rgba(255,255,255,.08)}
+.subnav.dark nav a{color:rgba(255,255,255,.6)}
+.subnav.dark nav a:hover,.subnav.dark nav a.on{color:#fff}
+.subnav.dark nav a::after{background:var(--yellow)}
+.subnav.dark .mini b{color:#fff}
+.subnav.dark .mini small{color:rgba(255,255,255,.55)}
+.subnav.dark .btn-line{color:#fff;border-color:rgba(255,255,255,.35)}
+.subnav.dark .btn-line:hover{background:#fff;color:#000;border-color:#fff}
+
+/* ---------- fundos e títulos ---------- */
+.pos-page .section{color:#fff}
+.pos-page .lead{color:rgba(255,255,255,.75)}
+.pos-page .kicker{color:rgba(255,255,255,.7)}
+.pos-page .pos-dark .h2,.pos-page .pos-ink .h2{color:#fff}
+.pos-page .pos-spec{margin:0 0 28px}
+
+/* "você vai se preparar para": seis cartões escuros */
+.pc-outs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pc-out{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-card);padding:26px 24px 28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transition:transform .3s,border-color .3s,background .3s}
+.pc-out::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(80% 60% at 100% 0%,rgba(102,69,177,.35),transparent 60%);opacity:0;transition:opacity .3s}
+.pc-out:hover{transform:translateY(-4px);border-color:rgba(255,177,42,.5)}
+.pc-out:hover::before{opacity:1}
+.pc-out .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.pc-out .ic{width:46px;height:46px;border-radius:12px;background:rgba(255,177,42,.14);color:var(--yellow);display:grid;place-items:center}
+.pc-out .ic svg{width:22px;height:22px}
+.pc-out .num{position:static;margin-left:auto;font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.02em;color:rgba(255,255,255,.28);background:none;padding:0}
+.pc-out h3{font-size:clamp(19px,1.6vw,23px);font-weight:800;line-height:1.12;margin:0 0 10px;letter-spacing:-.01em;color:#fff}
+.pc-out p{font-size:14.5px;color:rgba(255,255,255,.72);margin:0}
+
+/* texto corrido do "sobre" */
+.sobre-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px);margin:0 0 36px}
+.sobre-cols p{margin:0;color:rgba(255,255,255,.78);font-size:16px;line-height:1.6}
+
+/* ecossistema FIAP + Alura + PM3 */
+.eco{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.eco-c{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#120d1d,#0b0812);color:#fff;border-radius:var(--r-card);padding:26px 26px 28px;display:flex;flex-direction:column;gap:14px;border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.eco-c::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(90% 70% at 100% 0%,rgba(237,20,91,.22),transparent 60%)}
+.eco-c.pm::before{background:radial-gradient(90% 70% at 100% 0%,rgba(176,77,221,.45),transparent 60%)}
+.eco-c.al::before{background:radial-gradient(90% 70% at 100% 0%,rgba(77,43,159,.55),transparent 60%)}
+.eco-c img{height:28px;width:auto;align-self:flex-start;display:block;filter:brightness(0) invert(1)}
+.eco-c h3{font-size:clamp(18px,1.6vw,22px);margin:0;font-weight:800;letter-spacing:-.01em}
+.eco-c p{margin:0;font-size:14.5px;color:rgba(255,255,255,.72)}
+
+/* ---------- ementa escura: 5 fases em acordeão, disciplinas em cartões ---------- */
+.pos-page #conteudo .ementa-tot{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-card);overflow:hidden;gap:1px;margin:0 0 22px}
+.pos-page #conteudo .ementa-tot div{background:#0b0812}
+.pos-page #conteudo .ementa-tot b{color:var(--yellow)}
+.pos-page #conteudo .ementa-tot span{color:rgba(255,255,255,.65)}
+.pos-page .em-dl{background:linear-gradient(160deg,#2a1856,#120d1d);border:1px solid rgba(176,77,221,.35)}
+.em-dl .pdf svg{width:24px;height:24px;margin:auto}
+.em-dl .pdf.book{align-items:center;padding-bottom:0}
+.pos-page .mods{border-top-color:rgba(255,255,255,.12)}
+.pos-page .mod{border-bottom-color:rgba(255,255,255,.12)}
+.pos-page .mod .mn{color:var(--yellow)}
+.pos-page .mod .mt{color:#fff}
+.pos-page .mod .mh{color:rgba(255,255,255,.55);white-space:nowrap}
+.pos-page .mod .pl{border-color:rgba(255,255,255,.3)}
+.pos-page .mod .pl::before,.pos-page .mod .pl::after{background:#fff}
+.pos-page .mod.open .pl{background:var(--yellow);border-color:var(--yellow)}
+.pos-page .mod.open .pl::before,.pos-page .mod.open .pl::after{background:#000}
+.pos-page .mod > button{grid-template-columns:56px 1fr auto 30px}
+.pos-mods .mod-body .in{padding:0 0 30px 72px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
+.pos-mods .mod-body .disc{margin:0;padding:20px 22px 14px;border-radius:var(--r-card);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.pos-mods .disc h4{margin:0 0 6px;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;line-height:1.35;color:var(--yellow)}
+.pos-mods .mod-body .disc ul{display:block;max-width:none;margin:0}
+.pos-mods .mod-body .disc li{display:block;font-size:14.5px;line-height:1.4;padding:9px 0 9px 20px;border-bottom:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.82);background:none;border-radius:0}
+.pos-mods .mod-body .disc li:last-child{border-bottom:0}
+.pos-mods .mod-body .disc li::before{width:7px;height:7px;top:16px;left:2px;background:var(--fiap);-webkit-mask:none;mask:none;border-radius:50%}
+.pos-mods .mod-body .disc:nth-last-child(2):nth-child(odd){grid-column:1/-1}
+.pos-mods .mod-body .disc:nth-last-child(2):nth-child(odd) ul{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.pos-mods .mod-body .cert-line{grid-column:1/-1;margin:2px 0 0;max-width:none;padding:12px 16px;border-radius:12px;background:rgba(237,20,91,.12);border:1px solid rgba(237,20,91,.4);font-size:14px;color:#fff;display:flex;gap:10px;align-items:center}
+.pos-mods .mod-body .cert-line svg{width:18px;height:18px;flex:none;color:var(--fiap)}
+
+/* ---------- jornada: linha do tempo vertical ---------- */
+.pj{list-style:none;margin:0;padding:0;display:grid;gap:14px;position:relative}
+.pj::before{content:'';position:absolute;left:23px;top:30px;bottom:30px;width:2px;background:linear-gradient(180deg,var(--fiap),var(--purple-royal))}
+.pj > li{position:relative;display:grid;grid-template-columns:minmax(260px,.75fr) 2fr;gap:clamp(20px,3vw,48px);align-items:start;padding:28px clamp(20px,2.6vw,36px) 30px;margin-left:48px;background:linear-gradient(180deg,#120d1d,#0b0812);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-card);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.pj .st{position:absolute;left:-48px;top:26px;width:48px;height:48px;border-radius:50%;background:var(--fiap);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:15px;box-shadow:0 0 0 6px #05040a}
+.pj h3{margin:6px 0 0;font-size:clamp(22px,2.1vw,30px);font-weight:800;line-height:1.05;text-transform:uppercase;color:#fff}
+.pj dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 36px}
+.pj dt{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow)}
+.pj dd{margin:6px 0 0;font-size:16px;color:rgba(255,255,255,.82);line-height:1.5}
+
+/* ---------- comunidade e PM3 Sprints ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.duo-c{position:relative;overflow:hidden;isolation:isolate;border-radius:var(--r-xl);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;gap:16px;min-height:320px;color:#fff;border:1px solid rgba(255,255,255,.1)}
+.duo-c.pm{background:linear-gradient(160deg,#6645B1,#2a1856)}
+.duo-c.pm::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(100% 80% at 100% 0%,rgba(176,77,221,.55),transparent 60%)}
+.duo-c.cm{background:linear-gradient(180deg,#120d1d,#0b0812)}
+.duo-c.cm::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(100% 80% at 100% 0%,rgba(237,20,91,.32),transparent 60%)}
+.duo-c.cm::after{content:'';position:absolute;right:-8%;top:-10%;width:52%;height:120%;z-index:-1;background:url('../img/pos-sec/comunidade.webp') center/cover no-repeat;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+.duo-c .k{font-family:var(--display);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.duo-c.pm .k{color:var(--yellow)} .duo-c.cm .k{color:var(--fiap-soft)}
+.duo-c h3{margin:0;font-size:clamp(24px,2.4vw,34px);font-weight:800;text-transform:uppercase;line-height:1;max-width:14ch}
+.duo-c p{margin:0;font-size:15.5px;color:rgba(255,255,255,.8);max-width:40ch}
+.duo-c .big{font-family:var(--display);font-weight:800;font-size:clamp(54px,6vw,88px);letter-spacing:-.05em;line-height:.9;margin-top:auto;color:var(--yellow)}
+.duo-c .big small{display:block;font-size:14px;letter-spacing:0;font-weight:500;color:rgba(255,255,255,.75);margin-top:8px}
+.duo-c .chips{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.duo-c .chips li{font-family:var(--display);font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:999px;background:rgba(237,20,91,.18);border:1px solid rgba(237,20,91,.5)}
+
+/* ---------- investimento: três caixas, matrícula na FIAP ---------- */
+.pos-page .pinv > div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#fff}
+.pos-page .pinv > div p{color:rgba(255,255,255,.7)}
+.pos-page .pinv > div h3{color:rgba(255,255,255,.6)}
+.pos-page .pinv > div .btn-line{border-color:rgba(255,255,255,.3);color:#fff}
+.pos-page .pinv > div .btn-line:hover{background:#fff;color:#000;border-color:#fff}
+.pos-page .pinv > .hl{background:linear-gradient(160deg,#6645B1,#2a1856);border-color:rgba(255,177,42,.45);box-shadow:0 30px 60px -30px rgba(102,69,177,.9)}
+.pos-page .pinv .hl .btn-light{color:var(--purple-deep)}
+.pos-aviso{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:16px 20px;border-radius:var(--r-card);background:rgba(237,20,91,.12);border:1px solid rgba(237,20,91,.45);color:#fff;font-size:15px;line-height:1.45}
+.pos-aviso svg{width:20px;height:20px;flex:none;color:var(--fiap-soft);margin-top:2px}
+.pos-aviso b{font-family:var(--display)}
+.pos-page .pay{color:rgba(255,255,255,.7)}
+.pos-page .pay svg{color:var(--yellow)}
+.pos-page .pay a{color:#fff}
+.fiap-note{display:flex;align-items:center;gap:12px;margin:22px 0 0;padding:16px 20px;border-radius:var(--r-card);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);font-size:14px;color:rgba(255,255,255,.75)}
+.fiap-note img{height:14px;width:auto;filter:brightness(0) invert(1)}
+
+/* ---------- como se inscrever ---------- */
+.ins{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.ins-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ins-steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:20px 22px;border-radius:var(--r-card);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.ins-steps .n{width:44px;height:44px;border-radius:50%;background:var(--yellow);color:#000;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800}
+.ins-steps b{display:block;font-family:var(--display);font-size:18px;margin-bottom:4px;color:#fff}
+.ins-steps p{margin:0;font-size:14.5px;color:rgba(255,255,255,.72)}
+.ins-docs{border-radius:var(--r-xl);background:linear-gradient(160deg,#2a1856,#120d1d);border:1px solid rgba(176,77,221,.35);color:#fff;padding:clamp(24px,3vw,36px)}
+.ins-docs h3{margin:0 0 6px;font-size:clamp(20px,1.9vw,26px);font-weight:800;text-transform:uppercase}
+.ins-docs > p{margin:0 0 16px;font-size:14.5px;color:var(--gray-fog)}
+.ins-docs ul{list-style:none;margin:0;padding:0}
+.ins-docs li{padding:13px 0;border-top:1px solid rgba(255,255,255,.16);font-size:15px}
+.ins-docs li small{display:block;color:var(--gray-fog);font-size:13px;margin-top:3px}
+
+/* ---------- IA Builder Experience ---------- */
+.imersao{margin-top:18px;border-radius:var(--r-xl);border:1px solid rgba(255,255,255,.14);background:linear-gradient(135deg,rgba(102,69,177,.35),rgba(237,20,91,.16));padding:clamp(24px,3vw,38px);display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,3vw,44px);align-items:center;color:#fff}
+.imersao .k{font-family:var(--display);font-weight:700;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--fiap-soft)}
+.imersao h3{margin:8px 0 10px;font-size:clamp(22px,2.2vw,30px);font-weight:800;text-transform:uppercase;line-height:1.05}
+.imersao p{margin:0;font-size:15px;color:rgba(255,255,255,.8)}
+.imersao ul{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.imersao li{font-size:13px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.1)}
+.imersao .val{font-family:var(--display);line-height:1;text-align:right}
+.imersao .val .x{font-weight:700;font-size:18px;color:var(--gray-fog);margin-right:6px}
+.imersao .val b{font-weight:800;font-size:clamp(44px,4.6vw,64px);letter-spacing:-.045em}
+.imersao .val sup{font-size:.4em;vertical-align:top;position:relative;top:.35em;margin-right:4px;letter-spacing:0}
+.imersao .val small{display:block;margin-top:10px;font-family:var(--body);font-size:12.5px;color:var(--gray-fog);line-height:1.4}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1080px){
+  .pc-card{grid-template-columns:1fr;min-height:0}
+  .pc-outs{grid-template-columns:repeat(2,1fr)}
+  .eco{grid-template-columns:1fr}
+  .pos-mods .mod-body .in{grid-template-columns:1fr;padding-left:0}
+}
+@media (max-width:860px){
+  .duo,.ins,.imersao,.sobre-cols{grid-template-columns:1fr}
+  .imersao .val{text-align:left}
+  .pj > li{grid-template-columns:1fr;gap:14px;padding:24px 20px 26px;margin-left:44px}
+  .pj .st{left:-44px;width:44px;height:44px;top:20px}
+  .pj::before{left:21px}
+  .pos-mods .mod-body .disc:nth-last-child(2):nth-child(odd) ul{display:block}
+  .duo-c.cm::after{display:none}
+}
+@media (max-width:600px){
+  .pc-hero{padding:0}
+  .pc-card{border-radius:0;padding:28px 20px 32px}
+  .pc-card h1{font-size:44px}
+  .pc-outs{grid-template-columns:1fr}
+  .pj dd{font-size:15px}
+}
+
+/* ---------- sanfona das fases mais compacta: 3 colunas de disciplinas, texto menor, sem a linha repetida da micro-certificação ---------- */
+.pos-mods .mod-body .in{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-bottom:26px}
+.pos-mods .mod-body .disc{min-width:0}
+.pos-mods .mod-body .disc{padding:16px 18px 10px}
+.pos-mods .disc h4{font-size:11px;margin-bottom:4px}
+.pos-mods .mod-body .disc li{font-size:13.5px;line-height:1.35;padding:7px 0 7px 16px}
+.pos-mods .mod-body .disc li::before{width:6px;height:6px;top:13px;left:0}
+.pos-mods .mod-body .disc:nth-last-child(2):nth-child(odd),.pos-mods .mod-body .disc:last-child{grid-column:auto}
+.pos-mods .mod-body .disc:nth-last-child(2):nth-child(odd) ul,.pos-mods .mod-body .disc:last-child ul{display:block}
+@media (max-width:1080px){ .pos-mods .mod-body .in{grid-template-columns:1fr 1fr} }
+@media (max-width:700px){ .pos-mods .mod-body .in{grid-template-columns:1fr} }
+
+/* ---------- faixa de certificações: 5 micro-certificações + certificado FIAP (no lugar da jornada em 5 passos) ---------- */
+.pcert{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:relative}
+.pcert::before{content:'';position:absolute;left:4%;right:4%;top:33px;height:2px;background:linear-gradient(90deg,var(--purple-royal),var(--fiap));opacity:.6}
+.pcert li{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;min-height:230px;padding:18px 18px 20px;border-radius:var(--r-card);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.pcert .pc-n{width:34px;height:34px;border-radius:50%;background:var(--yellow);color:#000;font-family:var(--display);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.pcert .pc-k{font-family:var(--display);font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);display:flex;align-items:center;gap:6px}
+.pcert .pc-k svg{width:16px;height:16px}
+.pcert h3{margin:0;font-size:15.5px;font-weight:700;line-height:1.2;letter-spacing:-.01em;color:#fff}
+.pcert .pc-m{margin-top:auto;font-size:12.5px;color:rgba(255,255,255,.6)}
+.pcert .pc-final{background:linear-gradient(160deg,rgba(237,20,91,.35),rgba(102,69,177,.35)),#1a0d2e;border-color:rgba(237,20,91,.55);box-shadow:0 24px 50px -30px rgba(237,20,91,.6)}
+.pcert .pc-final .pc-k{color:#ff6f9a;margin-top:46px}
+.pcert .pc-final h3{font-size:18px}
+.pcert .pc-final .pc-m{color:rgba(255,255,255,.8)}
+@media (max-width:1080px){ .pcert{grid-template-columns:repeat(3,minmax(0,1fr))} .pcert::before{display:none} .pcert li{min-height:0} .pcert .pc-final{grid-column:1/-1;flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 18px} .pcert .pc-final .pc-k{margin-top:0} .pcert .pc-final .pc-m{margin-top:0;margin-left:auto} }
+@media (max-width:640px){ .pcert{grid-template-columns:1fr 1fr} }
+/* card do e-book: respiro entre o texto e o botão (a regra geral só vale dentro de #ementa; aqui a seção é #conteudo) */
+.pos-page .em-dl{padding:24px 24px 26px}
+.pos-page .em-dl .row{margin-bottom:22px;align-items:flex-start}
+.pos-page .em-dl .meta{line-height:1.45;max-width:30ch}
+.pos-page .em-dl .pdf.book{margin-top:2px}
+/* submenu alinhado ao hero: o card do hero vai de ponta a ponta (gutter + padding interno), então o submenu segue a mesma margem */
+@media (min-width:1081px){ .pos-page .subnav .wrap{max-width:none;padding-left:calc(var(--gutter) + clamp(20px,3vw,44px));padding-right:calc(var(--gutter) + clamp(20px,3vw,44px))} }
+
+/* ---------- submenu dentro do hero: números, links e e-book na mesma linha, no pé do card; vira barra escura ao grudar ---------- */
+@media (min-width:1081px){
+  .pos-page .pc-card{padding-bottom:104px}
+  .pos-page .subnav.in-hero{margin-top:-92px}
+  .pos-page .subnav.in-hero:not(.stuck){background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .pos-page .subnav.in-hero .wrap{min-height:68px;gap:28px}
+  .subnav.in-hero .facts{margin:0;padding:0;border:0;gap:0;flex:none}
+  .subnav.in-hero .facts div{padding:0 18px}
+  .subnav.in-hero .facts div:first-child{padding-left:0}
+  .subnav.in-hero .facts b{font-size:24px;color:#fff}
+  .subnav.in-hero .facts span{display:block;font-size:11.5px;margin-top:2px}
+  .subnav.in-hero.stuck .facts{display:none}
+}
+@media (min-width:1081px){
+  /* enquanto está no hero, o preço fica escondido de vez (sem ocupar espaço) para os links caberem na tela de notebook */
+  .pos-page .subnav.in-hero:not(.stuck) .mini{display:none}
+  .subnav.in-hero nav a{padding-left:10px;padding-right:10px}
+}
+
+/* ---------- certificações, versão trabalhada: vidro com borda em degradê, número em marca-d'água, barra de progresso por fase ---------- */
+.pcert{gap:12px}
+.pcert::before{top:36px;left:6%;right:10%;opacity:.5}
+.pcert li{min-height:250px;padding:20px 20px 22px;gap:10px;overflow:hidden;isolation:isolate;background:linear-gradient(#120b22,#120b22) padding-box,linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 45%,rgba(102,69,177,.45)) border-box;border:1px solid transparent;box-shadow:0 20px 40px -30px rgba(0,0,0,.8);transition:transform .35s,box-shadow .35s}
+.pcert li::before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 55% at 100% 0%,rgba(102,69,177,.28),transparent 60%)}
+.pcert li::after{content:attr(data-n);position:absolute;right:14px;top:4px;z-index:-1;font-family:var(--display);font-weight:800;font-size:72px;letter-spacing:-.05em;line-height:1;color:rgba(255,255,255,.06)}
+.pcert li:hover{transform:translateY(-5px);box-shadow:0 30px 50px -28px rgba(102,69,177,.7)}
+.pcert .pc-n{width:36px;height:36px;font-size:13.5px;box-shadow:0 0 0 6px #120b22,0 8px 18px -8px rgba(255,177,42,.9);margin-bottom:10px}
+.pcert .pc-k{font-size:10px;letter-spacing:.16em}
+.pcert h3{font-size:16px;line-height:1.22}
+.pcert .pc-m{margin-top:auto;font-size:12px;letter-spacing:.02em;color:rgba(255,255,255,.55)}
+.pcert .pc-bar{display:block;height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.pcert .pc-bar::before{content:'';display:block;height:100%;width:calc(var(--p) * 100%);border-radius:4px;background:linear-gradient(90deg,var(--purple-royal),var(--yellow));transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1) .15s}
+.pcert.in .pc-bar::before,.pcert.is-in .pc-bar::before,.pcert.visible .pc-bar::before{transform:scaleX(1)}
+.pcert .pc-final{background:radial-gradient(80% 70% at 100% 0%,rgba(237,20,91,.55),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(102,69,177,.6),transparent 65%),#1a0d2e;border:1px solid rgba(237,20,91,.6);box-shadow:0 30px 60px -30px rgba(237,20,91,.7)}
+.pcert .pc-final::after{content:'';}
+.pcert .pc-final::before{background:none}
+.pcert .pc-logo{height:14px;width:auto;filter:brightness(0) invert(1);opacity:.9;margin:4px 0 14px;align-self:flex-start}
+.pcert .pc-final .pc-k{margin-top:0;color:#ff8fb0}
+.pcert .pc-final .pc-k svg{width:18px;height:18px}
+.pcert .pc-final h3{font-size:19px}
+.pcert .pc-final .pc-m{color:rgba(255,255,255,.85);font-size:12.5px}
+@media (max-width:1080px){ .pcert li{min-height:0} .pcert .pc-final{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 18px} .pcert .pc-final .pc-logo{margin:0 12px 0 0} }
+
+/* ---------- 'Você vai se preparar para', versão trabalhada: tile do ícone em degradê, número grande em marca-d'água, linha de acento no hover ---------- */
+.pc-outs{gap:16px}
+.pc-out{padding:28px 26px 30px;min-height:236px;display:flex;flex-direction:column;background:linear-gradient(#110a1f,#110a1f) padding-box,linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.04) 45%,rgba(102,69,177,.4)) border-box;border:1px solid transparent;box-shadow:0 20px 40px -30px rgba(0,0,0,.8)}
+.pc-out::before{opacity:1;background:radial-gradient(70% 55% at 100% 100%,rgba(102,69,177,.22),transparent 60%)}
+.pc-out::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--purple-royal),var(--fiap));transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.pc-out:hover{transform:translateY(-5px);border-color:transparent;box-shadow:0 30px 50px -28px rgba(102,69,177,.7)}
+.pc-out:hover::after{transform:scaleX(1)}
+.pc-out .top{margin-bottom:22px}
+.pc-out .ic{width:50px;height:50px;border-radius:14px;background:linear-gradient(135deg,#FFB12A,#ff7a2a);color:#1a0d2e;box-shadow:0 10px 24px -10px rgba(255,177,42,.8)}
+.pc-out .ic svg{width:24px;height:24px;stroke-width:1.7}
+.pc-out .num{font-size:54px;letter-spacing:-.05em;color:rgba(255,255,255,.08);line-height:1}
+.pc-out h3{font-size:clamp(20px,1.7vw,24px);margin-bottom:12px}
+.pc-out p{font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.7);max-width:34ch}
+
+/* ---------- dossiê 2027.1: para quem é, quatro preparações, competências, ferramentas e toolkit de IA ---------- */
+.pc-who{max-width:64ch;margin:0 0 32px}
+.pc-who .kicker{margin:0 0 10px}
+.pc-who p:last-child{margin:0;font-size:clamp(17px,1.5vw,21px);line-height:1.4;color:#fff}
+.pc-outs.four{grid-template-columns:repeat(4,1fr)}
+.pc-outs.four .pc-out{min-height:0}
+.pc-skills{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,56px);margin-top:48px;padding-top:40px;border-top:1px solid rgba(255,255,255,.12)}
+.pc-skills .kicker{margin:0 0 14px}
+.pc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.pc-list li{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.82)}
+.pc-list svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--yellow)}
+.pc-tools{display:flex;flex-wrap:wrap;gap:8px}
+.pc-tools span{font-family:var(--display);font-weight:600;font-size:13.5px;padding:9px 14px;border-radius:var(--r-pill);border:1px solid rgba(255,255,255,.22);color:#fff}
+.pc-kit{margin:22px 0 0;padding:18px 20px;border-radius:var(--r-card);background:rgba(255,177,42,.1);border:1px solid rgba(255,177,42,.35);font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.85)}
+.pc-kit b{display:block;font-family:var(--display);color:var(--yellow);margin-bottom:4px}
+@media (max-width:1080px){ .pc-outs.four{grid-template-columns:repeat(2,1fr)} .pc-skills{grid-template-columns:1fr} }
+@media (max-width:600px){ .pc-outs.four{grid-template-columns:1fr} .pc-list{grid-template-columns:1fr} }
+/* revisão mobile: "MANAGEMENT" cabe no card em 320px */
+@media (max-width:860px){ .pc-card{grid-template-columns:minmax(0,1fr)} .pc-card > *{min-width:0} }
+@media (max-width:600px){ .pc-card h1{font-size:clamp(34px,11.4vw,46px)} }
+/* revisão de responsividade: em telas muito estreitas os cards de certificação ganham menos padding e o título quebra palavras longas */
+@media (max-width:380px){ .pcert li{padding:16px 14px 18px} .pcert h3{font-size:14.5px;hyphens:auto;overflow-wrap:break-word} }
+/* disciplinas das fases sem linha incompleta: no computador (3 colunas) a grade vira 6 trilhas; sobrando 2, ficam meio a meio; sobrando 1, ocupa a linha toda.
+   No tablet (2 colunas), número ímpar: a última ocupa a linha toda. */
+@media (min-width:1081px){
+  .pos-mods .mod-body .in{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .pos-mods .mod-body .in > .disc.disc.disc{grid-column:span 2}
+  .pos-mods .mod-body .in > .disc.disc.disc:nth-child(3n+1):nth-last-child(2),.pos-mods .mod-body .in > .disc.disc.disc:nth-child(3n+2):last-child{grid-column:span 3}
+  .pos-mods .mod-body .in > .disc.disc.disc:nth-child(3n+1):last-child{grid-column:1/-1}
+}
+@media (max-width:1080px) and (min-width:701px){ .pos-mods .mod-body .in > .disc:last-child:nth-child(odd){grid-column:1/-1} }

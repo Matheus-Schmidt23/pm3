@@ -1,4 +1,12 @@
-# Site PM3 2027 · protótipo alfa
+# Site PM3 2027
+
+> **Para publicar no pm3.com.br, use somente a pasta [`producao/`](producao/).** Ela é o site final: URLs definitivas, páginas indexáveis e GTM ligado. Para publicar, sirva a pasta como a raiz do site.
+>
+> **A raiz deste repositório é o protótipo de aprovação:** páginas `.html` com `noindex`, sem medição e com notas internas. Não publique a raiz.
+>
+> Para atualizar `producao/` depois de editar o protótipo: `tools\otimizar.ps1` e depois `tools\gerar-producao.ps1`.
+
+## Protótipo alfa
 
 Páginas-modelo do novo pm3.com.br para aprovação. HTML, CSS e JavaScript estáticos, sem build.
 

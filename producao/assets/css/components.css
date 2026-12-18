@@ -1,0 +1,82 @@
+/* PM3 · componentes compartilhados entre páginas */
+
+/* aurora com grão: o momento "Pareto" da página */
+.aurora{position:absolute;inset:-20%;z-index:-2;filter:blur(60px) saturate(1.1);opacity:.95}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:flutua 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:62%;height:70%;left:38%;top:-6%;background:radial-gradient(circle,var(--lilac-a),transparent 66%)}
+.aurora i:nth-child(2){width:56%;height:62%;left:52%;top:38%;background:radial-gradient(circle,var(--blaze-a),transparent 64%);animation-duration:26s;animation-delay:-8s}
+.aurora i:nth-child(3){width:44%;height:46%;left:66%;top:20%;background:radial-gradient(circle,var(--lilac-b),transparent 62%);opacity:.55;animation-duration:30s;animation-delay:-14s}
+@keyframes flutua{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-9%,6%) scale(1.12)}100%{transform:translate(6%,-5%) scale(.94)}}
+
+/* faixa de números com cruzetas */
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.stats .row{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:48px 28px 44px;border-left:1px solid var(--line);position:relative}
+.stat:first-child{border-left:0}
+.stat .n{font-family:var(--display);font-weight:800;font-size:clamp(44px,5vw,72px);letter-spacing:-.04em;line-height:1;color:var(--purple-deep);font-variant-numeric:tabular-nums}
+.stat p{margin:14px 0 0;font-size:clamp(17px,1.35vw,20px);line-height:1.4;color:var(--muted);max-width:22ch}
+.stat p::first-letter{text-transform:uppercase}
+.stat .cross{top:-7px;left:-7px}
+
+/* chamada final com aurora */
+.final{position:relative;overflow:hidden;background:#000;color:#fff;padding:clamp(48px,5vw,76px) 0;isolation:isolate;text-align:center}
+.final .aurora{inset:-10% -10% -40% -10%;opacity:.8}
+.final.grain::after{z-index:-1}
+.final .display .em{display:block;font-size:.6em;color:#fff;margin-top:.1em}
+.final .display{font-size:clamp(34px,4.4vw,66px)}
+.final p{color:var(--gray-fog);margin:16px auto 26px;max-width:46ch;font-size:18px}
+.final .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .stats .row{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:600px){
+  .stat{padding:30px 16px 28px}
+}
+@media (prefers-reduced-motion:reduce){ .aurora i{animation:none} }
+
+/* ritmo de fundos do site (padrão da Membership): gelo, branco, textura lilás e roxo com luz */
+.section.deep{isolation:isolate;overflow:hidden;background:radial-gradient(60% 80% at 88% 8%,rgba(176,77,221,.42),transparent 70%),radial-gradient(55% 70% at 100% 95%,rgba(77,43,159,.75),transparent 70%),radial-gradient(40% 60% at 0% 100%,rgba(252,203,201,.10),transparent 70%),var(--purple-deep)}
+.section.deep.grain::after{z-index:-1}
+.section.tex{isolation:isolate;overflow:hidden}
+.section.tex::before{content:"";position:absolute;top:0;bottom:0;right:0;width:64%;z-index:-1;background:url("../tex/tex-dobras-lilas-hd.jpg") 30% center/cover;opacity:.3;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%);pointer-events:none}
+@media (max-width:760px){ .section.tex::before{width:100%;opacity:.16} }
+
+/* ---------- filtros em pílula (site todo): contador em selo, sombra suave, estado ativo marcado ---------- */
+body :is(.chip,.fx-chips button,.v-jump a,.next .chips a){display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:14px;line-height:1;color:var(--ink);background:#fff;border:1px solid rgba(69,46,120,.14);border-radius:var(--r-pill);padding:7px 7px 7px 16px;box-shadow:0 1px 2px rgba(22,18,31,.05),inset 0 -1px 0 rgba(69,46,120,.06);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s,background .2s,color .2s}
+body :is(.chip,.fx-chips button,.v-jump a,.next .chips a):not(:has(small)){padding:10px 18px}
+body :is(.chip,.fx-chips button,.v-jump a,.next .chips a) small{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;margin:0;border-radius:var(--r-pill);background:#F1ECFA;color:var(--purple-royal);font-size:12px;font-weight:700;opacity:1;transition:background .2s,color .2s}
+body :is(.chip,.fx-chips button,.v-jump a,.next .chips a):hover{transform:translateY(-1px);border-color:rgba(102,69,177,.5);box-shadow:0 6px 16px -6px rgba(69,46,120,.35);color:var(--purple-deep)}
+body :is(.chip[aria-pressed="true"],.fx-chips button.on){background:linear-gradient(135deg,var(--purple-deep),var(--purple-royal));border-color:transparent;color:#fff;box-shadow:0 8px 18px -8px rgba(69,46,120,.7)}
+body :is(.chip[aria-pressed="true"],.fx-chips button.on) small{background:var(--yellow);color:#000}
+/* sobre fundo escuro */
+body .on-dark :is(.v-jump a,.chips a){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(6px)}
+body .on-dark :is(.v-jump a,.chips a) small{background:rgba(255,255,255,.12);color:var(--blaze-b)}
+body .on-dark :is(.v-jump a,.chips a):hover{background:#fff;color:var(--purple-deep);border-color:#fff}
+body .on-dark :is(.v-jump a,.chips a):hover small{background:#F1ECFA;color:var(--purple-royal)}
+
+/* catálogo em fundo escuro (Membership, Sprints): filtros em vidro, cartões continuam claros */
+body .cat-dark :is(.chip,.fx-chips button){background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+body .cat-dark :is(.chip,.fx-chips button) small{background:rgba(255,255,255,.12);color:var(--blaze-b)}
+body .cat-dark :is(.chip,.fx-chips button):hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32)}
+body .cat-dark :is(.chip[aria-pressed="true"],.fx-chips button.on){background:linear-gradient(135deg,var(--purple-royal),#8b5cf6);border-color:transparent;color:#fff}
+body .cat-dark :is(.chip[aria-pressed="true"],.fx-chips button.on) small{background:var(--yellow);color:#000}
+.cat-dark .f-card{border-color:transparent}
+.cat-dark .f-card:not(.feature) h3{color:var(--ink)} .cat-dark .f-card:not(.feature) p{color:#4a4458}
+/* catálogo escuro: sem a linha branca que aparecia em volta da foto nos cantos arredondados */
+.cat-dark .f-card{border:0;background-clip:padding-box;box-shadow:0 18px 40px -28px rgba(0,0,0,.8)}
+.cat-dark .f-card .f-vis{margin:-1px -1px 0;border-radius:var(--r-card) var(--r-card) 0 0}
+
+/* faixa de números em fundo preto com os valores em roxo claro (home, Membership, Comunidade) */
+.stats{background:#000;border-bottom-color:rgba(255,255,255,.08);padding:clamp(16px,2vw,28px) 0}
+.stats .stat{border-left-color:rgba(255,255,255,.08);padding-top:44px;padding-bottom:44px}
+.stats .stat .n{color:#a98bff}
+.stats .stat p{color:rgba(255,255,255,.62)}
+.stats .cross{display:none}
+
+/* catálogo de sprints: alvo dos links por vertical (sprints.html#dados), parando abaixo do menu fixo */
+#catalogo{scroll-margin-top:var(--nav-h)}
+/* revisão de responsividade: números dos stats não quebram ("+60 mil") em duas colunas no celular */
+@media (max-width:600px){ .stat .n{font-size:clamp(30px,10vw,44px);white-space:nowrap} }

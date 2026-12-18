@@ -1,0 +1,114 @@
+/* PM3 · card de formação (Membership e Formações) */
+.f-card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .3s,box-shadow .3s,border-color .3s,opacity .3s}
+.f-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:transparent}
+.f-card.is-hidden{display:none}
+.f-vis{position:relative;height:172px;background-size:cover;background-position:center 32%;isolation:isolate;overflow:hidden}
+.f-vis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,7,19,0) 45%,rgba(11,7,19,.55))}
+.f-body{flex:1;display:flex;flex-direction:column;gap:12px;padding:20px 24px 20px}
+.f-card .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.f-card .tag-area{background:var(--lilac-soft,#ECE6F7);color:var(--purple-royal)}
+.f-card h3{font-size:23px;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:-.02em}
+.f-card p{font-size:14.5px;color:#4a4458;margin:0}
+.f-facts{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.f-facts li{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-weight:600;font-size:12.5px;color:#3b3450;background:#F4F2F8;border-radius:999px;padding:5px 10px}
+.f-facts svg{width:14px;height:14px;color:var(--purple-royal)}
+.f-card .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--line);font-family:var(--display);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--purple-royal)}
+.f-card .go{width:36px;height:36px;border-radius:50%;background:var(--purple-royal);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .25s}
+.f-card .go svg{width:15px;height:15px}
+.f-card:hover .go{transform:rotate(-45deg)}
+.f-card.feature{background:var(--purple-deep);color:#fff;border:0}
+.f-card.feature p{color:var(--gray-fog)}
+.f-card.feature .tag-area{background:rgba(255,255,255,.14);color:#fff}
+.f-card.feature .f-facts li{background:rgba(255,255,255,.1);color:#fff}
+.f-card.feature .f-facts svg{color:var(--yellow)}
+.f-card.feature .meta{color:var(--yellow);border-color:rgba(255,255,255,.12)}
+.f-card.feature .go{background:var(--yellow);color:#000}
+.f-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:1280px){ .f-grid{grid-template-columns:repeat(3,1fr)} }
+.f-grid > .f-card[hidden]{display:none}
+@media (max-width:1080px){ .f-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:600px){ .f-grid{grid-template-columns:1fr} }
+/* grade de 4 colunas (Formações): card mais compacto */
+.f-grid .f-vis{height:150px}
+.f-grid .f-body{padding:18px 20px 18px;gap:10px}
+.f-grid .f-card h3{font-size:20px}
+.f-grid .f-card p{font-size:13.5px;line-height:1.45}
+.f-grid .f-facts{gap:5px}
+.f-grid .f-facts li{font-size:12px;padding:4px 8px;gap:5px}
+.f-grid .f-card .tag{font-size:10.5px;padding:4px 9px;white-space:nowrap}
+.f-grid .f-facts .fc-cert{display:none}
+.fx-more{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:32px}
+.fx-more small{font-size:13px;color:var(--muted)}
+
+/* ---------- card da Membership no fim do catálogo ---------- */
+.f-more{grid-column:span 2;position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;display:grid;grid-template-columns:1fr minmax(260px,320px);gap:clamp(24px,3vw,48px);align-items:center;border-radius:var(--r-xl);background:#0B0713;color:#fff;padding:clamp(28px,3.4vw,52px);text-decoration:none;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.f-more::before{content:'';position:absolute;inset:0;z-index:-2;background:url('../tex/tex-dobras-roxas-hd.jpg') right center/cover;opacity:.55;-webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 75%);mask-image:linear-gradient(90deg,transparent 15%,#000 75%)}
+.f-more::after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 0 100%,rgba(77,43,159,.55),transparent 70%)}
+.f-more[hidden]{display:none}
+.f-more:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(69,46,120,.8)}
+.f-more .fm-copy small{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--blaze-b)}
+.f-more h3{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(30px,3vw,44px);line-height:.95;margin:12px 0 0}
+.f-more h3 .em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;color:var(--blaze-b);margin-top:6px}
+.f-more p{margin:16px 0 0;max-width:46ch;font-size:15.5px;line-height:1.5;color:rgba(255,255,255,.78)}
+.fm-list{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.fm-list li{display:flex;align-items:center;gap:10px;font-size:14.5px;color:#fff}
+.fm-list svg{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;background:rgba(255,177,42,.16);color:var(--yellow)}
+.fm-price{position:relative;display:flex;flex-direction:column;gap:6px;padding:26px 24px 22px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-family:var(--display)}
+.fm-price small{font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.fm-price b{font-weight:800;font-size:clamp(30px,2.6vw,38px);letter-spacing:-.03em;line-height:1}
+.fm-price b i{font-style:normal;font-size:.5em;font-weight:700;color:var(--blaze-b);margin-right:2px}
+.fm-price > span:not(.btn){font-family:var(--body);font-size:14px;color:rgba(255,255,255,.7)}
+.fm-price .btn{margin-top:14px;justify-content:center}
+.fm-price em{font-style:normal;font-family:var(--body);font-size:12.5px;text-align:center;color:rgba(255,255,255,.6);margin-top:4px}
+.f-more:hover .fm-price .btn{background:var(--yellow);color:#000}
+.f-more-full{grid-column:1/-1;margin-top:40px}
+@container (max-width:720px){ .fm-list{grid-template-columns:1fr} }
+
+@media (max-width:860px){ .f-more,.f-more-full{grid-template-columns:1fr;grid-column:1/-1} }
+/* versão compacta (ocupa 2 colunas do catálogo de Formações): texto em cima, preço em linha embaixo */
+.f-more:not(.f-more-full){grid-template-columns:1fr;align-content:space-between;gap:24px}
+.f-more:not(.f-more-full) .fm-list{grid-template-columns:1fr 1fr;gap:8px 16px}
+.f-more:not(.f-more-full) .fm-list li{font-size:13.5px}
+.f-more:not(.f-more-full) .fm-price{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:16px;row-gap:2px;padding:18px 20px}
+.f-more:not(.f-more-full) .fm-price small{grid-column:1}
+.f-more:not(.f-more-full) .fm-price .btn{grid-column:2;grid-row:1/4;margin:0}
+.f-more:not(.f-more-full) .fm-price em{display:none}
+@media (max-width:600px){ .f-more:not(.f-more-full) .fm-price{grid-template-columns:1fr} .f-more:not(.f-more-full) .fm-price .btn{grid-column:1;grid-row:auto;margin-top:12px} .f-more:not(.f-more-full) .fm-list{grid-template-columns:1fr} }
+.fm-price b{white-space:nowrap}
+.f-more:not(.f-more-full) .fm-price b{font-size:30px}
+
+/* ---------- catálogo completo (/cursos/): formato do curso no card ---------- */
+.f-card .tag-tipo{background:var(--purple-deep);color:#fff}
+.f-card.c-sprint .tag-tipo{background:#F4F2F8;color:var(--purple-royal);box-shadow:inset 0 0 0 1px rgba(102,69,177,.25)}
+.f-card.feature .tag-tipo{background:var(--yellow);color:#000}
+.cat-layout .f-card .top{justify-content:flex-start;flex-wrap:wrap;gap:6px}
+/* pós: card escuro com a capa oficial da FIAP (mesmo da página da Pós Tech) */
+.f-card.c-pos{background:linear-gradient(180deg,#120d1d,#0b0812);border:1px solid rgba(255,255,255,.1);color:#fff}
+.f-card.c-pos .f-vis.fv-fiap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background-size:cover;background-position:center;padding:16px}
+.f-card.c-pos .f-vis.fv-fiap::after{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.15) 55%,#120d1d)}
+.f-card.c-pos .fv-name{font-size:clamp(20px,1.7vw,26px)}
+.f-card.c-pos .tag-tipo{background:#ED145B;color:#fff}
+.f-card.c-pos .tag-area{background:rgba(255,255,255,.12);color:#fff}
+.f-card.c-pos p{color:rgba(255,255,255,.72)}
+.f-card.c-pos .f-facts li{background:rgba(255,255,255,.08);color:#fff}
+.f-card.c-pos .f-facts svg{color:#ED145B}
+.f-card.c-pos .meta{border-color:rgba(255,255,255,.1);color:#fff}
+.f-card.c-pos .go{background:#ED145B;color:#fff}
+.f-card.c-pos:hover{border-color:rgba(237,20,91,.55);box-shadow:0 30px 60px -30px rgba(237,20,91,.5)}
+.f-grid .f-card.c-pos .fc-cert{display:inline-flex}
+/* lockup das capas FIAP (o mesmo de pos.css, para usar fora da página da Pós Tech) */
+.fv-fiap > *{position:relative;z-index:1}
+.fv-lock{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:300;font-size:12px;letter-spacing:.24em;color:#fff}
+.fv-lock i{width:1px;height:14px;background:rgba(255,255,255,.45)}
+.fv-pm3{height:14px;width:auto}
+.fv-name{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;color:#fff}
+.fv-sub{font-family:var(--display);font-weight:700;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#ED145B}
+.f-grid .f-card.c-pos .f-vis{height:170px}
+.f-card.c-pos .fv-name{font-size:clamp(18px,1.5vw,22px)}
+
+/* ---------- capas puxadas de leve para o lilás da PM3 (sem mexer nos arquivos: véu roxo em soft-light) ---------- */
+.f-vis::before{content:"";position:absolute;inset:0;z-index:1;background:#8e5cf0;mix-blend-mode:soft-light;opacity:.38;pointer-events:none}
+.f-vis::after{z-index:2}
+/* revisão mobile: card do Membership não estoura a coluna em 320px */
+@media (max-width:860px){ .f-more,.f-more-full{grid-template-columns:minmax(0,1fr)} .f-more > *{min-width:0} }
+@media (max-width:400px){ .f-more{padding:24px 20px} .fm-price{padding:20px 18px 18px} }

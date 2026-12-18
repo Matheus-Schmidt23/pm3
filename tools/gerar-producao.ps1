@@ -1,9 +1,9 @@
-﻿# Monta em dist/ o site pronto para publicar no domínio final. O protótipo continua com noindex e sem medição.
+﻿# Monta em producao/ (a pasta que vai para o ar) o site pronto para publicar no domínio final. O protótipo continua com noindex e sem medição.
 #   - cada página na URL canônica (pasta/index.html), com links e assets/ em caminho absoluto;
 #   - troca noindex por index, remove notas internas (data-nota e comentários) e liga o GTM;
 #   - gera sitemap-site.xml, robots.txt e llms.txt.
 # Rode tools\otimizar.ps1 antes.  Uso: powershell -ExecutionPolicy Bypass -File tools\gerar-producao.ps1
-param([string]$Gtm = 'GTM-WW5K4VP', [string]$Saida = 'dist')
+param([string]$Gtm = 'GTM-WW5K4VP', [string]$Saida = 'producao')
 $ErrorActionPreference = 'Stop'
 $proto = Split-Path $PSScriptRoot -Parent; $dist = Join-Path $proto $Saida
 $utf8 = New-Object System.Text.UTF8Encoding($false); $SITE = 'https://pm3.com.br'
@@ -67,4 +67,4 @@ $out = $mapa | Where-Object { $_ -notin @($leg + $for + $rap + $pos) }
 $home1 = $mapa | Where-Object { $_.arq -eq 'home.html' }
 $ll = "# PM3`n`n> $($home1.desc)`n`n" + (@((Secao 'Principal' $out), (Secao 'Formações' $for), (Secao 'Cursos rápidos' $rap), (Secao 'Pós Tech' $pos), (Secao 'Optional' $leg)) -join "`n")
 [IO.File]::WriteAllText((Join-Path $dist 'llms.txt'), $ll, $utf8)
-"dist: $n páginas, $($mapa.Count) URLs no sitemap, GTM $(if ($Gtm) { $Gtm } else { 'desligado' })"
+"producao: $n páginas, $($mapa.Count) URLs no sitemap, GTM $(if ($Gtm) { $Gtm } else { 'desligado' })"
