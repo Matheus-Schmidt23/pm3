@@ -263,7 +263,7 @@ body.pos-page{background:#000}
   .subnav.in-hero .facts{margin:0;padding:0;border:0;gap:0;flex:none}
   .subnav.in-hero .facts div{padding:0 18px}
   .subnav.in-hero .facts div:first-child{padding-left:0}
-  .subnav.in-hero .facts b{font-size:24px}
+  .subnav.in-hero .facts b{font-size:24px;color:#fff}
   .subnav.in-hero .facts span{display:block;font-size:11.5px;margin-top:2px}
   .subnav.in-hero.stuck .facts{display:none}
 }
